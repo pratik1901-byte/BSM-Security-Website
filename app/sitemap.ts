@@ -68,6 +68,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       images: images(gallery.map((g) => g.shot?.src)),
     },
+    {
+      path: "/jobs",
+      priority: 0.7,
+      changeFrequency: "monthly",
+      images: images([logo.src]),
+    },
+    {
+      path: "/jobs/apply",
+      priority: 0.5,
+      changeFrequency: "yearly",
+      images: [],
+    },
   ];
 
   return routes.map((r) => ({

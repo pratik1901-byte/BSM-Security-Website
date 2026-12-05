@@ -53,10 +53,16 @@ const CARDS: Record<string, string> = {
   "/branch": "branch",
   "/gallery": "gallery",
   "/contact": "contact",
+  "/jobs": "jobs",
 };
 
+/* A role's own page shares the Jobs card: /jobs/bouncer is a Jobs page. */
+const CARD_PREFIXES: [string, string][] = [["/jobs/", "jobs"]];
+
 function shareImage(path: string, alt: string) {
-  const name = CARDS[path.replace(/\/$/, "") || "/"] ?? "home";
+  const clean = path.replace(/\/$/, "") || "/";
+  const name =
+    CARDS[clean] ?? CARD_PREFIXES.find(([p]) => clean.startsWith(p))?.[1] ?? "home";
   const absUrl = `${site.url}/og-image/${name}.png`;
   return {
     url: absUrl,

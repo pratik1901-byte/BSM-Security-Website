@@ -24,6 +24,7 @@ const cards = [
   ["branch", "branch"],
   ["gallery", "gallery"],
   ["contact", "contact"],
+  ["jobs", "jobs"],
 ];
 
 if (!existsSync(OUT)) {

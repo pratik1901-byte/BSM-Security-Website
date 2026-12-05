@@ -1052,3 +1052,112 @@ html[data-intro="on"] .intro-screen {
     pointer-events: none;
   }
 }
+
+/* --------------------------------------------------------------------------
+   Jobs — the recruitment pages
+
+   The site's own .btn is a magnetic pill, which is right for a marketing
+   call to action and wrong for a vacancy board: a recruitment portal wants
+   an action that reads as a control, not as an invitation. This is squared
+   off, solid brass, and does nothing on hover but lighten.
+
+   Scoped to its own class so no existing button changes.
+   -------------------------------------------------------------------------- */
+
+/* The rule between one vacancy and the next.
+
+   --color-line (#1a212c) is the site's structural hairline, and at this
+   size it all but disappears: the listings ran together. These are the one
+   thing separating one job from another, so they are drawn in the body
+   text's own colour at low opacity — visible as a division, still quiet
+   enough not to compete with the job titles. */
+.job-divider {
+  border-bottom: 1px solid color-mix(in srgb, var(--color-bone) 26%, transparent);
+}
+
+.job-apply {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.875rem;
+  padding: 0.75rem 1.75rem;
+  border-radius: 3px;
+  background: var(--color-brass);
+  color: var(--color-void);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    translate 0.2s ease;
+}
+
+/* The bubble: a lighter brass disc that swells from the middle of the
+   control on hover, and on a tap where there is no hover. It sits behind
+   the label — `isolation` keeps the negative z-index inside the button, so
+   the disc covers the button's own background and nothing else.
+
+   Sized at 150% of the width and forced square, so the disc always reaches
+   the corners whether the control is a narrow "Apply Now" or a full-width
+   submit button on a phone. */
+.job-apply::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: -1;
+  width: 150%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: var(--color-brass-lit);
+  scale: 0;
+  transition: scale 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.job-apply:hover::before,
+.job-apply:focus-visible::before,
+.job-apply:active::before {
+  scale: 1;
+}
+
+.job-apply:active {
+  translate: 0 1px;
+}
+
+.job-apply:focus-visible {
+  outline: 2px solid var(--color-brass-lit);
+  outline-offset: 3px;
+}
+
+/* The quieter twin: used where the action is secondary. */
+.job-apply-quiet {
+  background: transparent;
+  color: var(--color-brass);
+  border: 1px solid color-mix(in srgb, var(--color-brass) 45%, transparent);
+}
+
+.job-apply-quiet::before {
+  background: color-mix(in srgb, var(--color-brass) 14%, transparent);
+}
+
+.job-apply-quiet:hover {
+  color: var(--color-brass-lit);
+}
+
+/* Somebody who has asked for less movement gets the colour change only. */
+@media (prefers-reduced-motion: reduce) {
+  .job-apply::before {
+    transition: none;
+  }
+  .job-apply:active {
+    translate: none;
+  }
+}

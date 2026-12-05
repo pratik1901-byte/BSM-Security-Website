@@ -103,6 +103,7 @@ export const site = {
     { label: "Services", href: "/services" },
     { label: "Gallery", href: "/gallery" },
     { label: "Contact", href: "/contact" },
+    { label: "Jobs", href: "/jobs" },
   ],
 
   /** Where enquiries are delivered. Mirrors ENQUIRY_TO_EMAIL on the server. */
