@@ -11,16 +11,20 @@ import type { Metadata } from "next";
 import { site } from "./site";
 
 export const brand = {
-  name: "BSM Security Agency",
+  name: "BSM Security & Outsource Service",
   short: "BSM Security",
-  /** Shown after every page title: "Services | BSM Security Agency, Goa". */
-  suffix: "BSM Security Agency, Goa",
+  /** Shown after every page title: "Services | BSM Security & Outsource Service, Goa". */
+  suffix: "BSM Security & Outsource Service, Goa",
 };
 
 /** Search terms the whole site is relevant to. */
 export const baseKeywords = [
-  "BSM Security Agency",
+  "BSM Security & Outsource Service",
   "BSM security",
+  /* The name the business traded under until the expansion. People who
+     already know BSM still search for it, and it is the name on the
+     records a search engine has indexed for years. */
+  "BSM Security Agency",
   "security agency in Goa",
   "security services Goa",
   "security guards Goa",
@@ -31,6 +35,12 @@ export const baseKeywords = [
   "security agency Panjim",
   "security agency Vasco",
   "manpower security Goa",
+  "manpower outsourcing Goa",
+  "facility management Goa",
+  "housekeeping services Goa",
+  "office staff outsourcing Goa",
+  "driver services Goa",
+  "outsourcing agency Goa",
 ];
 
 /**
@@ -91,7 +101,7 @@ export function pageMetadata({
 }): Metadata {
   const fullTitle = absoluteTitle ? title : `${title} | ${brand.suffix}`;
   const url = `${site.url}${path === "/" ? "" : path}`;
-  const card = shareImage(path, `${fullTitle} — BSM Security Agency, Goa`);
+  const card = shareImage(path, `${fullTitle} — BSM Security & Outsource Service, Goa`);
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,

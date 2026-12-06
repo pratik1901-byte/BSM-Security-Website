@@ -1,6 +1,6 @@
 import { ogCard, OG_CONTENT_TYPE, OG_SIZE } from "@/lib/og";
 
-export const alt = "BSM Security Agency, Goa — Our offices in Goa";
+export const alt = "BSM Security & Outsource Service, Goa — Our offices in Goa";
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
@@ -9,7 +9,7 @@ export const dynamic = "force-static";
 
 export default function Image() {
   return ogCard({
-    eyebrow: "Branch · BSM Security Agency",
+    eyebrow: "Branch · BSM Security & Outsource Service",
     title: "Our offices in Goa.",
     lead: "Head Office at Aquem, Margao and the Branch Office at Chimbel, Panjim.",
     foot: "Addresses · Numbers · Leadership",

@@ -21,4 +21,7 @@ export const serviceShots: Record<ServiceSlug, Shot> = {
   "wedding-event-specialised-security": media.weddingEventSecurity,
   "security-training-personnel-development": media.securityTrainingDevelopment,
   "housekeeping-services": media.housekeepingServices,
+  "office-staff-administration": media.officeStaffAdministration,
+  "driver-services": media.driverServices,
+  "manpower-outsourcing-facility-management": media.manpowerFacilityManagement,
 };

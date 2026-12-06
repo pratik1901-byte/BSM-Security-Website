@@ -21,7 +21,7 @@ export const legacyMarks = [
 export const legacy = {
   heading: "Our Legacy & Experience",
   paragraphs: [
-    "BSM Security Agency carries forward a strong legacy built on decades of industry experience, professional leadership and operational expertise. The agency was established and registered with the Directorate General Resettlement (DGR), Ministry of Defence, Government of India, as a DGR-sponsored security agency, with a focus on providing professional security services to reputed organisations, Public Sector Undertakings (PSUs), government establishments and major industries.",
+    "BSM Security & Outsource Service carries forward a strong legacy built on decades of industry experience, professional leadership and operational expertise. The agency was established and registered with the Directorate General Resettlement (DGR), Ministry of Defence, Government of India, as a DGR-sponsored security agency, with a focus on providing professional security services to reputed organisations, Public Sector Undertakings (PSUs), government establishments and major industries.",
     "During its tenure as a DGR-sponsored agency, BSM developed valuable operational experience through its association with reputed organisations and industrial establishments. Its journey has been shaped by disciplined operations, effective management and a commitment to maintaining high standards of security and professionalism.",
     "Following the completion of its DGR sponsorship tenure upon attaining the prescribed age of 60 years, the agency transitioned into an independent private security agency under a Partnership Deed, with Mr. Dattatray B. Naik as the Principal Partner. Building on its established foundation and extensive industry experience, BSM continues to deliver dependable security services guided by the principles of discipline, integrity, vigilance and professional commitment.",
   ],
@@ -29,7 +29,7 @@ export const legacy = {
 
 export const leadershipIntro = {
   heading: "Our Leadership & Management",
-  body: "At BSM Security Agency, our strength lies in experienced leadership, professional management and a commitment to maintaining the highest standards of security and discipline. Our leadership brings together extensive security industry experience and distinguished military service, providing a strong foundation for effective operations, personnel management and professional training.",
+  body: "At BSM Security & Outsource Service, our strength lies in experienced leadership, professional management and a commitment to maintaining the highest standards of security and discipline. Our leadership brings together extensive security industry experience and distinguished military service, providing a strong foundation for effective operations, personnel management and professional training.",
 };
 
 export type LeaderProfile = {
@@ -55,15 +55,15 @@ export const leaders: LeaderProfile[] = [
     designation: "Principal Partner – Security Operations & Management",
     paragraphs: [
       "With over three decades of experience in the security industry, Mr. Dattatray B. Naik has been associated with security operations and agency management since 1996. His extensive professional experience encompasses the establishment, administration and management of security agencies, industrial security operations and large-scale deployment of security personnel.",
-      "Throughout his career, he has been actively involved in the establishment, management and operations of D.B Security Consultation Agency and Outsource Services, alongside BSM Security Agency and Hansa Security Agency. He has also provided professional consultancy services to several security agencies, including CNP Security Agency, TA Security Agency, AG Security Agency and AC Security Agency. His professional journey has provided him with substantial exposure to managing security operations for major corporate establishments, industrial facilities and Public Sector Undertakings (PSUs).",
-      "As the Principal Partner of BSM Security Agency, he oversees security operations, organisational management and service delivery. His practical industry knowledge, operational expertise and leadership capabilities play a vital role in strengthening the agency’s operational standards and ensuring dependable security services.",
+      "Throughout his career, he has been actively involved in the establishment, management and operations of D.B Security Consultation Agency and Outsource Services, alongside BSM Security & Outsource Service and Hansa Security Agency. He has also provided professional consultancy services to several security agencies, including CNP Security Agency, TA Security Agency, AG Security Agency and AC Security Agency. His professional journey has provided him with substantial exposure to managing security operations for major corporate establishments, industrial facilities and Public Sector Undertakings (PSUs).",
+      "As the Principal Partner of BSM Security & Outsource Service, he oversees security operations, organisational management and service delivery. His practical industry knowledge, operational expertise and leadership capabilities play a vital role in strengthening the agency’s operational standards and ensuring dependable security services.",
     ],
     marks: [
       "Mr. Dattatray B. Naik has been associated with security operations and agency management since 1996.",
       // Both sentences entire, not the agency names alone, so the account of
       // what he founded and whom he has advised reads as one marked block.
       // It stops before "His professional journey", which stays plain.
-      "Throughout his career, he has been actively involved in the establishment, management and operations of D.B Security Consultation Agency and Outsource Services, alongside BSM Security Agency and Hansa Security Agency. He has also provided professional consultancy services to several security agencies, including CNP Security Agency, TA Security Agency, AG Security Agency and AC Security Agency.",
+      "Throughout his career, he has been actively involved in the establishment, management and operations of D.B Security Consultation Agency and Outsource Services, alongside BSM Security & Outsource Service and Hansa Security Agency. He has also provided professional consultancy services to several security agencies, including CNP Security Agency, TA Security Agency, AG Security Agency and AC Security Agency.",
     ],
   },
   {
@@ -72,7 +72,7 @@ export const leaders: LeaderProfile[] = [
     name: "LT. COL. BHUPINDER SINGH MALHI (RETD.)",
     designation: "Partner – Military Discipline & Training",
     paragraphs: [
-      "Bringing distinguished military experience and professional leadership to BSM Security Agency, Lt. Col. Bhupinder Singh Malhi (Retd.) served the Indian Army for 28 years and retired with the distinguished rank of Lieutenant Colonel.",
+      "Bringing distinguished military experience and professional leadership to BSM Security & Outsource Service, Lt. Col. Bhupinder Singh Malhi (Retd.) served the Indian Army for 28 years and retired with the distinguished rank of Lieutenant Colonel.",
       "His extensive service in the Indian Army has equipped him with valuable experience in leadership, personnel management, operational planning, discipline and organisational administration. His military background contributes significantly to strengthening the agency’s training standards, professional conduct and operational preparedness.",
     ],
     listIntro:
@@ -99,23 +99,23 @@ export const leaders: LeaderProfile[] = [
     name: "MRS. BHAGYASHREE DATTATRAY NAIK",
     designation: "Partner – Administration & Accounts",
     paragraphs: [
-      "Mrs. Bhagyashree Dattatray Naik plays an important role in the administrative and financial management of BSM Security Agency. She is responsible for overseeing administrative functions, accounts management, financial records and organisational coordination, ensuring smooth and efficient day-to-day operations.",
+      "Mrs. Bhagyashree Dattatray Naik plays an important role in the administrative and financial management of BSM Security & Outsource Service. She is responsible for overseeing administrative functions, accounts management, financial records and organisational coordination, ensuring smooth and efficient day-to-day operations.",
       "Her responsibilities include maintaining financial documentation, managing accounts and payment records, coordinating administrative activities, monitoring routine financial transactions and supporting the organisation’s internal management processes.",
-      "Her systematic approach, attention to detail and commitment to organisational efficiency contribute to effective administration, financial discipline and the smooth functioning of BSM Security Agency.",
+      "Her systematic approach, attention to detail and commitment to organisational efficiency contribute to effective administration, financial discipline and the smooth functioning of BSM Security & Outsource Service.",
     ],
-    marks: ["administrative and financial management of BSM Security Agency"],
+    marks: ["administrative and financial management of BSM Security & Outsource Service"],
   },
 ];
 
 export const commitment = {
   heading: "Our Commitment",
   paragraphs: [
-    "At BSM Security Agency, we believe that effective security is built on experience, discipline, vigilance and responsibility.",
+    "At BSM Security & Outsource Service, we believe that effective security is built on experience, discipline, vigilance and responsibility.",
     "We are committed to safeguarding people, property, infrastructure and business operations through reliable security services, professional supervision and a high standard of operational discipline.",
   ],
 };
 
 export const brandStatement = {
-  name: "BSM SECURITY AGENCY",
+  name: "BSM SECURITY & OUTSOURCE SERVICE",
   line: "Experience You Can Trust. Discipline You Can Rely On.",
 };

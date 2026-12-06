@@ -119,9 +119,30 @@ export const media = {
     brief: "Supplied by BSM for the housekeeping services category.",
     ratio: "1536 / 1024",
   },
+  officeStaffAdministration: {
+    src: "/media/services/office-staff-administration.webp",
+    alt: "Receptionist in a navy suit at the front desk of a corporate office, colleagues working at desks behind her",
+    label: "Office staff and administration",
+    brief: "Supplied by BSM for the office staff and administration category.",
+    ratio: "1672 / 941",
+  },
+  driverServices: {
+    src: "/media/services/driver-services.webp",
+    alt: "Driver in a peaked cap and blue uniform shirt at the wheel of a company car, seatbelt fastened",
+    label: "Driver services",
+    brief: "Supplied by BSM for the driver services category.",
+    ratio: "1672 / 941",
+  },
+  manpowerFacilityManagement: {
+    src: "/media/services/manpower-outsourcing-facility-management.webp",
+    alt: "The full deployed workforce outside a corporate building: security guards, a supervisor, office and reception staff, a bouncer, housekeeping and a maintenance technician",
+    label: "Manpower and facility management",
+    brief: "Supplied by BSM for the manpower outsourcing and facility management category.",
+    ratio: "1672 / 941",
+  },
   legalAdvisor: {
     src: "/media/people/legal-advisor.webp",
-    alt: "Adv Nihal D Naik, Legal Advisor to BSM Security Agency, in advocate's bands",
+    alt: "Adv Nihal D Naik, Legal Advisor to BSM Security & Outsource Service, in advocate's bands",
     label: "Legal Advisor",
     brief: "Supplied by BSM for the Head Office.",
     focus: "50% 20%",
@@ -142,21 +163,21 @@ export const media = {
   },
   leaderPrincipalPartner: {
     src: "/media/people/leader-principal-partner.webp",
-    alt: "Mr. Dattatray B. Naik, Principal Partner of BSM Security Agency",
+    alt: "Mr. Dattatray B. Naik, Principal Partner of BSM Security & Outsource Service",
     label: "Mr. Dattatray B. Naik",
     brief: "Supplied by BSM. Master in assets-src/media/people.",
     focus: "50% 25%",
   },
   leaderTrainingPartner: {
     src: "/media/people/leader-training-partner.webp",
-    alt: "Lt. Col. Bhupinder Singh Malhi (Retd.), Partner – Military Discipline & Training, BSM Security Agency",
+    alt: "Lt. Col. Bhupinder Singh Malhi (Retd.), Partner – Military Discipline & Training, BSM Security & Outsource Service",
     label: "Lt. Col. Bhupinder Singh Malhi (Retd.)",
     brief: "Supplied by BSM. Master in assets-src/media/people.",
     focus: "50% 22%",
   },
   leaderAdminPartner: {
     src: "/media/people/leader-admin-partner.webp",
-    alt: "Mrs. Bhagyashree Dattatray Naik, Partner – Administration & Accounts, BSM Security Agency",
+    alt: "Mrs. Bhagyashree Dattatray Naik, Partner – Administration & Accounts, BSM Security & Outsource Service",
     label: "Mrs. Bhagyashree Dattatray Naik",
     brief: "Supplied by BSM. Master in assets-src/media/people.",
     focus: "50% 20%",
@@ -321,7 +342,7 @@ export const media = {
   },
   branchOfficeExterior: {
     src: "/media/offices/branch-office-exterior.webp",
-    alt: "The Branch Office from the road: BSM Security Agency's board on the wall beside the gate, giving the branch and head office addresses",
+    alt: "The Branch Office from the road: BSM Security & Outsource Service's board on the wall beside the gate, giving the branch and head office addresses",
     label: "Branch Office — Chimbel, Panjim",
     brief: "Supplied by BSM. Kadamba Govt Housing Society, Chimbel, Panjim. The frame as it was taken — uncropped.",
     ratio: "720 / 1280",
@@ -364,7 +385,7 @@ export type MediaKey = keyof typeof media;
  */
 export const logo = {
   src: "/brand/bsm-logo.webp",
-  alt: "BSM Security logo",
+  alt: "BSM Security & Outsource Service logo",
   width: 720,
   height: 720,
 } as const;

@@ -13,16 +13,21 @@ import { JsonLd, websiteSchema } from "@/lib/schema";
 export const metadata: Metadata = pageMetadata({
   path: "/",
   absoluteTitle: true,
-  title: "BSM Security Agency, Goa — Security Guards & Security Services in Goa",
+  title: "BSM Security & Outsource Service | Manpower & Facility Management in Goa",
   description:
-    /* 149 characters. Google shows about 155 on a desktop result and cuts
-       the rest, so the sentence is kept inside that: at BSM's own fuller
-       wording it broke mid-clause and lost "since 2026" — the part the
-       line exists to say. */
-    "BSM Security Agency was DGR-empanelled, Ministry of Defence, from 2013 to 2025 and has operated as an independent private security agency since 2026.",
+    /* 148 characters. Google shows about 155 on a desktop result and cuts
+       the rest, so the sentence is kept inside that: BSM's own fuller
+       wording runs to 188 and breaks mid-list, losing facility management
+       — the part that says the business has expanded. */
+    "BSM Security & Outsource Service provides security guards, manpower outsourcing, housekeeping, office staff, drivers and facility management in Goa.",
   keywords: [
     "private security services",
     "security guard services Goa",
+    "manpower outsourcing Goa",
+    "facility management Goa",
+    "housekeeping services Goa",
+    "office staff outsourcing Goa",
+    "driver services Goa",
     "industrial security Goa",
     "corporate security Goa",
     "event security Goa",

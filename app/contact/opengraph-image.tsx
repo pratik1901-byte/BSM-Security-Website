@@ -1,6 +1,6 @@
 import { ogCard, OG_CONTENT_TYPE, OG_SIZE } from "@/lib/og";
 
-export const alt = "BSM Security Agency, Goa — Discuss your security requirements";
+export const alt = "BSM Security & Outsource Service, Goa — Discuss your security requirements";
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
@@ -9,7 +9,7 @@ export const dynamic = "force-static";
 
 export default function Image() {
   return ogCard({
-    eyebrow: "Contact · BSM Security Agency",
+    eyebrow: "Contact · BSM Security & Outsource Service",
     title: "Discuss your security requirements with our team.",
     lead: "By phone, WhatsApp or the enquiry form — a survey slot and a written plan.",
     foot: "Margao · Panjim · 24 × 7",

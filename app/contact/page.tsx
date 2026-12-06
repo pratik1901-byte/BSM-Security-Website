@@ -16,7 +16,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/contact",
   title: "Contact Us — Call, WhatsApp or Send an Enquiry",
   description:
-    "Call +91 94212 49677, WhatsApp or email BSM Security Agency, Goa. Office hours Monday to Saturday, 9:00 AM to 5:30 PM. Security available 24 x 7.",
+    "Call +91 94212 49677, WhatsApp or email BSM Security & Outsource Service, Goa. Office hours Monday to Saturday, 9:00 AM to 5:30 PM. Security available 24 x 7.",
   keywords: [
     "contact security agency Goa",
     "hire security guards Goa",

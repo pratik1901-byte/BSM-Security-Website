@@ -15,7 +15,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/clients",
   title: "Our Esteemed Clients — PSUs, Defence, Airports & Government",
   description:
-    "Organisations BSM Security Agency serves across Goa, including HPCL, Goa Shipyard, CSIR-NIO, Airports Authority of India, Indian Oil, BPCL and INS Hansa.",
+    "Organisations BSM Security & Outsource Service serves across Goa, including HPCL, Goa Shipyard, CSIR-NIO, Airports Authority of India, Indian Oil, BPCL and INS Hansa.",
   keywords: [
     "security services for PSUs Goa",
     "airport security services Goa",
@@ -54,7 +54,7 @@ export default function ClientsPage() {
           className="mt-8 max-w-4xl space-y-5 text-lead text-justify hyphens-auto sm:hyphens-none text-mist lg:mt-[clamp(1.5rem,4.5svh,3.25rem)]"
         >
           <p>
-            BSM Security Agency&apos;s client portfolio brings together organisations from the
+            BSM Security & Outsource Service&apos;s client portfolio brings together organisations from the
             aviation, energy, maritime, industrial, research, public-sector and logistics sectors.
           </p>
           <p>
@@ -80,7 +80,7 @@ export default function ClientsPage() {
         </h2>
 
         <p data-reveal="up" className="mt-10 max-w-4xl text-lead text-justify hyphens-auto sm:hyphens-none text-mist">
-          Explore the organisations associated with BSM Security Agency, along with their
+          Explore the organisations associated with BSM Security & Outsource Service, along with their
           respective locations and operational details across the public, government, defence,
           aviation and industrial sectors.
         </p>

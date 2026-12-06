@@ -24,6 +24,19 @@ const nextConfig: NextConfig = {
   /** Every page becomes its own folder with an index.html inside. */
   trailingSlash: true,
 
+  /**
+   * Development only, and ignored by `next build`.
+   *
+   * `next dev` serves its hot-reload client and chunks from /_next, and
+   * refuses to serve them to a request whose Host is not localhost. Opening
+   * the dev server from a phone on the same network therefore gets the HTML
+   * but none of the scripts — and because the entrance animations hold
+   * every section at opacity 0 until GSAP reveals them, the page arrives
+   * with its headings and cards blank. Naming the machine's LAN address
+   * here lets a phone or tablet load the dev build properly.
+   */
+  allowedDevOrigins: ["192.168.1.38"],
+
   images: {
     /**
      * Image optimisation is a server feature, so a static build serves the

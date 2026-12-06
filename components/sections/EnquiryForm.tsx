@@ -35,7 +35,7 @@ const labelCls = "block font-mono text-[10px] uppercase tracking-[0.2em] text-di
 function enquiryEmail(phone: string, message: string, service: string, office: string) {
   const subject = `${service} — ${phone}`;
   const body = [
-    "Dear BSM Security Agency,",
+    "Dear BSM Security & Outsource Service,",
     "",
     service === GENERAL
       ? "I would like to make a general enquiry about your services."
@@ -181,7 +181,7 @@ export default function EnquiryForm({
           <button
             type="button"
             onClick={() => setStatus("idle")}
-            className="font-mono text-[11px] uppercase tracking-[0.2em] text-brass underline underline-offset-4"
+            className="relative font-mono text-[11px] uppercase tracking-[0.2em] text-brass underline underline-offset-4 after:absolute after:inset-x-0 after:-inset-y-4 after:content-['']"
           >
             Write another
           </button>
@@ -314,7 +314,7 @@ export default function EnquiryForm({
         <button
           type="button"
           onClick={handleMailApp}
-          className="font-mono text-[11px] uppercase tracking-[0.2em] text-brass underline underline-offset-4"
+          className="relative font-mono text-[11px] uppercase tracking-[0.2em] text-brass underline underline-offset-4 after:absolute after:inset-x-0 after:-inset-y-4 after:content-['']"
         >
           Use my email app
         </button>

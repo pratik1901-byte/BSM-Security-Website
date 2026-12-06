@@ -49,7 +49,7 @@ export default function Statement() {
 
           <div className="mt-12 grid gap-10 md:grid-cols-2">
             <p data-reveal="up" className="text-lead text-justify hyphens-auto sm:hyphens-none text-mist">
-              At BSM Security Agency, we believe that good security begins with the right people,
+              At BSM Security & Outsource Service, we believe that good security begins with the right people,
               proper planning and responsible management. We understand that every client and
               property has different security needs. That is why we take the time to understand
               each site and provide security arrangements suited to its requirements. We serve

@@ -26,9 +26,9 @@ export const metadata: Metadata = pageMetadata({
   path: "/about",
   title: "About Us — Legacy, Leadership & Commitment",
   description:
-    "DGR-sponsored and registered with the Ministry of Defence. Led by Principal Partner Dattatray B. Naik, with training under a retired Lt. Col.",
+    "Formerly DGR-sponsored and registered with the Ministry of Defence, now a partnership firm. Led by Principal Partner Dattatray B. Naik, with training under a retired Lt. Col.",
   keywords: [
-    "about BSM Security Agency",
+    "about BSM Security & Outsource Service",
     "Dattatray B Naik",
     "Lt Col Bhupinder Singh Malhi",
     "DGR security agency Goa",
@@ -199,7 +199,7 @@ export default function AboutPage() {
 
       {/* 04 — Closing brand statement */}
       <section
-        aria-label="BSM Security Agency"
+        aria-label="BSM Security & Outsource Service"
         className="relative overflow-hidden border-t border-line bg-ink section-pad"
       >
         <span

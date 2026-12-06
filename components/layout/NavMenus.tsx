@@ -139,7 +139,7 @@ function ServicesMenu({ onNavigate }: MenuProps) {
   return (
     <Band
       eyebrow="Services"
-      title="Security services, matched to the site"
+      title="Workforce solutions, matched to the site"
       note="Each one starts with a site survey and a written deployment plan."
       href="/services"
       cta="View all services"
@@ -390,7 +390,7 @@ function AboutMenu({ onNavigate }: MenuProps) {
           <div>
             <p className="eyebrow">About Us</p>
             <p className="mt-2 font-display text-lg font-semibold tracking-[-0.02em] text-bone">
-              BSM Security Agency
+              BSM Security & Outsource Service
             </p>
           </div>
           <TransitionLink

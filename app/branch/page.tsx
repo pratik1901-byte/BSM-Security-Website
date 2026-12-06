@@ -45,7 +45,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/branch",
   title: "Our Offices — Head Office Margao & Branch Office Panjim",
   description:
-    "BSM Security Agency offices in Goa: Head Office at Aquem, Margao and Branch Office at Chimbel, Panjim. Addresses, numbers, email, maps and leadership.",
+    "BSM Security & Outsource Service offices in Goa: Head Office at Aquem, Margao and Branch Office at Chimbel, Panjim. Addresses, numbers, email, maps and leadership.",
   keywords: [
     "security agency office Margao",
     "security agency Aquem Margao",

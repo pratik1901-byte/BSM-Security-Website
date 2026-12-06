@@ -44,6 +44,9 @@ export const serviceShortLabels: Record<ServiceSlug, string> = {
   "wedding-event-specialised-security": "Wedding & Events",
   "security-training-personnel-development": "Training & Development",
   "housekeeping-services": "Housekeeping",
+  "office-staff-administration": "Office & Administration",
+  "driver-services": "Drivers",
+  "manpower-outsourcing-facility-management": "Manpower & Facility",
 };
 
 /** Which dropdown a top-level item opens. `null` is a plain link. */

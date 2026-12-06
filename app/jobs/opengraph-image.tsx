@@ -1,6 +1,7 @@
 import { ogCard, OG_CONTENT_TYPE, OG_SIZE } from "@/lib/og";
 
-export const alt = "BSM Security Agency, Goa — Jobs and careers in security";
+export const alt =
+  "BSM Security & Outsource Service, Goa — Security, housekeeping, office and driver vacancies";
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
@@ -9,9 +10,9 @@ export const dynamic = "force-static";
 
 export default function Image() {
   return ogCard({
-    eyebrow: "Jobs · BSM Security Agency",
-    title: "Build a career in security with our team.",
-    lead: "Security guard, supervisor, lady security guard and event bouncer roles.",
-    foot: "Apply by WhatsApp · Across India",
+    eyebrow: "Jobs · BSM Security & Outsource Service",
+    title: "Build a career with our team.",
+    lead: "Twelve openings: security, housekeeping, office, accounts, driver, reception and data entry.",
+    foot: "Apply by Gmail or WhatsApp · Across India",
   });
 }

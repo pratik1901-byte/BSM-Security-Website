@@ -73,14 +73,14 @@ export default function ServicesOverview() {
         <div className="lg:col-span-5 tablet-wide:col-span-full tablet-wide:col-start-auto">
           <SectionLabel index="04">What we do</SectionLabel>
           <h2 data-split className="mt-8 text-display font-semibold text-bone text-balance">
-            Security services, matched to the site.
+            Workforce solutions, matched to the site.
           </h2>
         </div>
         <div className="flex items-end lg:col-span-6 lg:col-start-7 tablet-wide:col-span-full tablet-wide:col-start-auto">
           <p data-reveal="up" className="text-lead text-justify hyphens-auto sm:hyphens-none text-mist">
-            Ten service categories. Each one starts from the same place — a survey of your site
-            and a written plan — and ends with personnel who know that specific gate, lobby or
-            perimeter.
+            Thirteen service categories, from security personnel to housekeeping, office staff
+            and drivers. Each one starts from the same place — a survey of your site and a
+            written plan — and ends with people who know that specific gate, lobby or floor.
           </p>
         </div>
       </div>

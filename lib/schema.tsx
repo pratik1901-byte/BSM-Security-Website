@@ -72,7 +72,9 @@ export const localBusinessSchema = {
   "@type": ["LocalBusiness", "SecurityService"],
   "@id": orgId,
   name: brand.name,
-  alternateName: ["BSM", brand.short],
+  /* The name the business traded under before the expansion, so a search
+     engine can tie the records it already holds to this one. */
+  alternateName: ["BSM", brand.short, "BSM Security Agency"],
   legalName: site.legalName,
   description: site.description,
   slogan: site.tagline,

@@ -7,14 +7,20 @@ import { jobs } from "@/lib/jobs";
 
 export const metadata: Metadata = pageMetadata({
   path: "/jobs",
-  title: "Current Job Openings — Security Guard, Supervisor and Bouncer Vacancies",
+  title: "Current Job Openings — Security, Housekeeping, Office, Driver and Accounts",
   description:
-    "Four current vacancies at BSM Security Agency, Goa: security guard, security officer or supervisor, lady security guard and event bouncer. Read the role and apply.",
+    "Twelve current vacancies at BSM Security & Outsource Service, Goa: security guard, supervisor, lady guard, bouncer, driver, housekeeping, office, accounts, production, receptionist, clerk and data entry.",
   keywords: [
     "security guard jobs Goa",
     "security supervisor jobs Goa",
     "lady security guard jobs",
     "bouncer jobs Goa",
+    "driver jobs Goa",
+    "housekeeping jobs Goa",
+    "office staff jobs Goa",
+    "accounts staff jobs Goa",
+    "receptionist jobs Goa",
+    "data entry jobs Goa",
     "security agency vacancies Goa",
     "security jobs India",
   ],
@@ -71,7 +77,7 @@ export default function JobsPage() {
               Current Job Openings
             </h1>
             <p className="mt-4 max-w-xl text-lead text-mist">
-              Find your next opportunity with BSM Security Agency.
+              Find your next opportunity with BSM Security & Outsource Service.
             </p>
 
             <p className="mt-8 flex items-baseline gap-3 font-mono text-[11px] uppercase tracking-[0.2em] text-brass">
@@ -99,9 +105,11 @@ export default function JobsPage() {
                     <h2 className="mt-3 font-display text-[clamp(1.5rem,3.2vw,2rem)] font-semibold leading-tight tracking-[-0.02em] text-bone">
                       {job.title}
                     </h2>
-                    <p className="mt-4 inline-flex items-center border border-brass/40 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-brass">
-                      {job.employmentType}
-                    </p>
+                    {job.employmentType && (
+                      <p className="mt-4 inline-flex items-center border border-brass/40 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-brass">
+                        {job.employmentType}
+                      </p>
+                    )}
 
                     <div className="mt-7 hidden lg:block">
                       <TransitionLink
@@ -114,24 +122,9 @@ export default function JobsPage() {
                     </div>
                   </div>
 
-                  {/* The brief and the duties. */}
+                  {/* The brief, then the action. */}
                   <div className="mt-6 lg:col-span-8 lg:mt-0">
                     <p className="max-w-3xl leading-relaxed text-mist">{job.description}</p>
-
-                    <p className="mt-8 font-mono text-[10px] uppercase tracking-[0.2em] text-brass">
-                      Key responsibilities
-                    </p>
-                    <ul className="mt-4 grid gap-x-10 gap-y-3 sm:grid-cols-2">
-                      {job.responsibilities.map((item) => (
-                        <li key={item} className="flex gap-3 text-[0.9375rem] leading-relaxed text-mist">
-                          <span
-                            className="mt-[0.6em] h-1 w-1 shrink-0 bg-brass"
-                            aria-hidden="true"
-                          />
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
 
                     {/* Phone and tablet: the action closes the listing. */}
                     <div className="mt-8 lg:hidden">

@@ -16,11 +16,18 @@ import RevealEngine from "@/components/layout/RevealEngine";
 
 export const metadata: Metadata = pageMetadata({
   path: "/services",
-  title: "Security Services — Guards, Industrial, Banking, Event & Bouncer Services",
+  title: "Services — Security, Housekeeping, Office Staff, Drivers & Facility Management",
   description:
-    "Ten services from BSM Security Agency, Goa: guards, industrial, banking, bouncer and personal, access control, CCTV, event, training and housekeeping.",
+    "Thirteen services in Goa: security guards, industrial, banking, bouncer, event and training, plus housekeeping, office staff, drivers, manpower outsourcing and facility management.",
   keywords: [
     "security guard services Goa",
+    "manpower outsourcing Goa",
+    "facility management Goa",
+    "housekeeping services Goa",
+    "office staff outsourcing Goa",
+    "receptionist staffing Goa",
+    "data entry operators Goa",
+    "driver services Goa",
     "bouncer services Goa",
     "wedding security Goa",
     "event security Goa",
@@ -29,7 +36,6 @@ export const metadata: Metadata = pageMetadata({
     "CCTV surveillance Goa",
     "access control services Goa",
     "industrial security Goa",
-    "housekeeping services Goa",
     "security training Goa",
   ],
 });
@@ -63,7 +69,7 @@ export default function ServicesPage() {
             <span className="accent-serif text-brass">site</span>.
           </>
         }
-        lead="Our services are designed to address a wide range of security requirements across different sectors and establishments."
+        lead="One company, complete workforce solutions — security personnel, housekeeping, office staff, drivers and integrated facility management, deployed as the site requires."
       >
         {/* Contents: ten rounded cards, each with its photograph. */}
         <ul className="mt-10 lg:mt-[clamp(1.5rem,4.5svh,3.25rem)] grid gap-3 sm:grid-cols-2 lg:grid-cols-5 xl:gap-4" data-stagger>

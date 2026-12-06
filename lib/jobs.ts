@@ -6,7 +6,8 @@
  * a posting location: none of that has been supplied, and a recruitment page
  * that invents it is a page that misleads an applicant.
  *
- * The order of this list is the order of the listings on the page.
+ * The order of this list is the order of the listings on the page: the four
+ * security roles BSM has always posted, then the outsourcing roles.
  */
 
 export type Job = {
@@ -14,10 +15,14 @@ export type Job = {
   slug: string;
   index: string;
   title: string;
-  employmentType: string;
+  /**
+   * Full-time, part-time, event-based. Optional, and absent on the
+   * outsourcing roles: whether a post is full-time is an employment
+   * condition, and BSM has stated it only for the four security roles.
+   */
+  employmentType?: string;
   /** Two or three lines. The listing shows it in full — there is no detail page. */
   description: string;
-  responsibilities: string[];
 };
 
 export const jobs: Job[] = [
@@ -27,14 +32,7 @@ export const jobs: Job[] = [
     title: "Security Guard",
     employmentType: "Full-time / Part-time",
     description:
-      "Responsible and disciplined individuals are invited to join BSM Security Agency as Security Guards. The role involves protecting assigned premises, monitoring access, conducting security patrols, and ensuring the safety of people and property.",
-    responsibilities: [
-      "Monitor and safeguard assigned premises.",
-      "Manage entry and exit procedures.",
-      "Conduct regular security patrols.",
-      "Identify and report suspicious activities.",
-      "Maintain discipline and follow security protocols.",
-    ],
+      "Responsible and disciplined individuals are invited to join BSM Security & Outsource Service as Security Guards. The role involves protecting assigned premises, monitoring access, conducting security patrols, and ensuring the safety of people and property.",
   },
   {
     slug: "security-officer-supervisor",
@@ -43,13 +41,6 @@ export const jobs: Job[] = [
     employmentType: "Full-time",
     description:
       "Join our team as a Security Supervisor and oversee security personnel, coordinate daily operations, maintain discipline, and ensure effective security management at assigned locations.",
-    responsibilities: [
-      "Supervise and coordinate security personnel.",
-      "Monitor daily security operations.",
-      "Maintain attendance and duty records.",
-      "Coordinate with clients and management.",
-      "Handle and report security incidents.",
-    ],
   },
   {
     slug: "lady-security-guard",
@@ -58,13 +49,6 @@ export const jobs: Job[] = [
     employmentType: "Full-time",
     description:
       "We invite responsible and disciplined female candidates to join our team as Lady Security Guards. The position involves maintaining security, managing access control, and supporting safety requirements at assigned premises.",
-    responsibilities: [
-      "Monitor and maintain security.",
-      "Manage visitor entry and exit procedures.",
-      "Conduct routine security checks.",
-      "Assist female visitors and employees when required.",
-      "Report suspicious activities.",
-    ],
   },
   {
     slug: "bouncer",
@@ -73,13 +57,66 @@ export const jobs: Job[] = [
     employmentType: "Event-based",
     description:
       "We are looking for alert, physically fit, and disciplined individuals for event-based Bouncer opportunities. The role involves crowd management, access control, and maintaining order during events.",
-    responsibilities: [
-      "Manage crowd movement and access control.",
-      "Maintain order during events.",
-      "Monitor entrances and restricted areas.",
-      "Prevent unauthorized access.",
-      "Coordinate with event management teams.",
-    ],
+  },
+
+  /* The outsourcing roles, added with the expansion to BSM Security &
+     Outsource Service. BSM has not stated an employment type for these, so
+     none is shown. */
+  {
+    slug: "driver",
+    index: "05",
+    title: "Driver",
+    description:
+      "Drivers are invited to join BSM Security & Outsource Service for deployment to corporate offices, industries and other establishments. The role involves safe driving, day-to-day upkeep of the assigned vehicle and keeping to duty schedules.",
+  },
+  {
+    slug: "housekeeping-staff",
+    index: "06",
+    title: "Housekeeping Staff",
+    description:
+      "We invite housekeeping staff to join our team for deployment at client premises. The role involves cleaning and upkeep of assigned areas, maintaining hygiene standards and supporting routine facility maintenance.",
+  },
+  {
+    slug: "office-staff",
+    index: "07",
+    title: "Office Staff",
+    description:
+      "Office staff are invited to join BSM Security & Outsource Service for deployment at client offices. The role involves supporting day-to-day office functions, handling documentation and assisting with routine administrative work.",
+  },
+  {
+    slug: "accounts-staff",
+    index: "08",
+    title: "Accounts Staff",
+    description:
+      "We are looking for accounts staff to support the financial and record-keeping work of our clients. The role involves maintaining accounts and payment records, assisting with financial documentation and handling routine accounting tasks.",
+  },
+  {
+    slug: "production-staff",
+    index: "09",
+    title: "Production Staff",
+    description:
+      "Production staff are invited to join our team for deployment at industrial and manufacturing establishments. The role involves supporting production activities, handling materials and following the safety procedures in force at the site.",
+  },
+  {
+    slug: "receptionist",
+    index: "10",
+    title: "Receptionist",
+    description:
+      "We invite receptionists to join BSM Security & Outsource Service for deployment at client front offices. The role involves attending to visitors, handling calls and enquiries, and maintaining visitor records.",
+  },
+  {
+    slug: "clerk",
+    index: "11",
+    title: "Clerk",
+    description:
+      "Clerks are invited to join our team for deployment at client offices and establishments. The role involves maintaining registers and records, preparing and filing documents, and supporting routine clerical work.",
+  },
+  {
+    slug: "data-entry-operator",
+    index: "12",
+    title: "Data Entry Operator",
+    description:
+      "We are looking for data entry operators to support the record-keeping work of our clients. The role involves entering and updating records, maintaining accuracy in data handling and supporting routine documentation.",
   },
 ];
 

@@ -14,7 +14,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/gallery",
   title: "Gallery — Personnel, Operations & Sites",
   description:
-    "Photographs of BSM Security Agency: personnel on post at client sites across Goa, and the Head Office at Margao and Branch Office at Chimbel, Panjim.",
+    "Photographs of BSM Security & Outsource Service: personnel on post at client sites across Goa, and the Head Office at Margao and Branch Office at Chimbel, Panjim.",
   keywords: ["security guards photos Goa", "security operations gallery"],
 });
 

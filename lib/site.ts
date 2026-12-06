@@ -20,20 +20,21 @@ const getSiteUrl = () => {
 
 export const site = {
   name: "BSM",
-  legalName: "BSM SECURITY AGENCY",
+  legalName: "BSM SECURITY & OUTSOURCE SERVICE",
   tagline: "Protecting industries. Securing Businesses. Building Trust.",
   /**
    * The site-wide description: the root <head> default, the web manifest and
    * the organisation in the structured data all read it.
    *
-   * It says the DGR sponsorship in the past tense. BSM was established under
-   * it in 2013 and, on the completion of that tenure, continued under a
-   * Partnership Deed as an independent private agency (see lib/about) — so a
-   * line calling BSM a "DGR-sponsored security agency" today would describe
-   * the agency it used to be.
+   * It names the whole of what BSM does. The business began as a security
+   * agency, was established in 2013 under DGR sponsorship and, on the
+   * completion of that tenure, continued under a Partnership Deed (see
+   * lib/about) — expanding since into manpower outsourcing and facility
+   * management. Nothing here says the DGR empanelment is current, because
+   * it is not.
    */
   description:
-    "Established in Goa in 2013 with DGR sponsorship, BSM Security Agency now operates as an independently managed private security agency, serving clients across India.",
+    "BSM Security & Outsource Service provides professional security services, manpower outsourcing, housekeeping, office staffing, driver services and facility management solutions across Goa.",
   /**
    * The address the site is served from, and what every absolute URL is
    * built on: the canonical link, the sitemap, the structured data and the
@@ -120,7 +121,10 @@ export type ServiceSlug =
   | "residential-institutional-security"
   | "wedding-event-specialised-security"
   | "security-training-personnel-development"
-  | "housekeeping-services";
+  | "housekeeping-services"
+  | "office-staff-administration"
+  | "driver-services"
+  | "manpower-outsourcing-facility-management";
 
 export type Service = {
   slug: ServiceSlug;
@@ -280,13 +284,60 @@ export const services: Service[] = [
     title: "HOUSEKEEPING SERVICES",
     /**
      * An additional service, separate from BSM's core security categories.
-     * Its sub-services are awaited from BSM — nothing is invented here, so
-     * the section carries the heading and its frame only until they arrive.
+     * Its sub-services came from BSM's pamphlet and are reproduced as
+     * supplied; nothing is added to them.
      */
-    points: [],
+    points: [
+      "Professional housekeeping staff.",
+      "Cleaning personnel.",
+      "Facility maintenance teams.",
+    ],
+    highlight: true,
+  },
+
+  /*
+   * The outsourcing categories, added with the expansion from a security
+   * agency to BSM Security & Outsource Service. Marked as highlights, like
+   * housekeeping: offered alongside the core security work rather than as
+   * part of it. The sub-services are BSM's own wording from the pamphlet.
+   */
+  {
+    slug: "office-staff-administration",
+    index: "11",
+    title: "OFFICE STAFF & ADMINISTRATION",
+    points: [
+      "Receptionists.",
+      "Office assistants.",
+      "Clerks.",
+      "Data entry operators.",
+      "Administrative staff.",
+    ],
+    highlight: true,
+  },
+  {
+    slug: "driver-services",
+    index: "12",
+    title: "DRIVER SERVICES",
+    points: [
+      "Professional drivers.",
+      "Drivers for corporate offices.",
+      "Drivers for industries and other establishments.",
+    ],
+    highlight: true,
+  },
+  {
+    slug: "manpower-outsourcing-facility-management",
+    index: "13",
+    title: "MANPOWER OUTSOURCING & FACILITY MANAGEMENT",
+    points: [
+      "Complete workforce solutions.",
+      "Integrated facility management.",
+      "Workforce deployment as per client requirements.",
+    ],
     highlight: true,
   },
 ];
+
 
 export const values = [
   {

@@ -7,7 +7,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/jobs/apply",
   title: "Apply — Job Application Form",
   description:
-    "Apply for a security guard, security supervisor, lady security guard or event bouncer position at BSM Security Agency, Goa.",
+    "Apply for a security, housekeeping, office, accounts, driver, reception, clerical or data entry position at BSM Security & Outsource Service, Goa.",
   keywords: ["security job application", "apply security guard job Goa"],
 });
 

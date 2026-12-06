@@ -71,7 +71,7 @@ export function PageHero({
                   ) : (
                     <TransitionLink
                       href={crumb.href}
-                      className="inline-flex items-center gap-1.5 rounded-full px-2 py-1 transition-colors hover:bg-white/[0.05] hover:text-bone"
+                      className="relative inline-flex items-center gap-1.5 rounded-full px-2 py-1 transition-colors after:absolute after:inset-x-0 after:-inset-y-3 after:content-[''] hover:bg-white/[0.05] hover:text-bone"
                     >
                       {i === 0 && <House className="h-3 w-3" strokeWidth={1.75} aria-hidden="true" />}
                       {crumb.label}

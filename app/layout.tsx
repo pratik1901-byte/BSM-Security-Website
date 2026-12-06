@@ -43,7 +43,7 @@ const mono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "BSM Security Agency, Goa — Security Guards & Security Services",
+    default: "BSM Security & Outsource Service | Manpower & Facility Management in Goa",
     template: `%s | ${brand.suffix}`,
   },
   description: site.description,

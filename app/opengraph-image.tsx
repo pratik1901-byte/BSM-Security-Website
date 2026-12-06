@@ -1,7 +1,7 @@
 import { ogCard, OG_CONTENT_TYPE, OG_SIZE } from "@/lib/og";
 
 export const alt =
-  "BSM Security Agency, Goa — Protecting industries. Securing Businesses. Building Trust.";
+  "BSM Security & Outsource Service, Goa — Protecting industries. Securing Businesses. Building Trust.";
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
@@ -10,9 +10,9 @@ export const dynamic = "force-static";
 
 export default function Image() {
   return ogCard({
-    eyebrow: "Security Agency · Goa, India",
+    eyebrow: "Security & Outsourcing · Goa, India",
     title: "Protecting industries. Securing businesses. Building trust.",
-    lead: "Trained security personnel and managed protection — corporate, industrial, residential, hospitality and events.",
+    lead: "Security personnel, housekeeping, office staff, drivers and integrated facility management — deployed and supervised.",
     foot: "Site survey · Written plan · Verified supervision",
   });
 }

@@ -75,10 +75,10 @@ function detectChannel(): Channel {
  */
 function applicationText(job: Job, a: Applicant, when: string) {
   return [
-    "JOB APPLICATION – BSM SECURITY AGENCY",
+    "JOB APPLICATION – BSM SECURITY & OUTSOURCE SERVICE",
     "",
     `Position Applied For: ${job.title}`,
-    `Employment Type: ${job.employmentType}`,
+    ...(job.employmentType ? [`Employment Type: ${job.employmentType}`] : []),
     "",
     "PERSONAL INFORMATION",
     "",
@@ -376,9 +376,11 @@ export default function JobApplyForm() {
                     <span className="font-display text-lg font-semibold text-bone transition-colors duration-200 group-hover:text-brass">
                       {j.title}
                     </span>
-                    <span className="mt-1 block font-mono text-[10px] uppercase tracking-[0.16em] text-mist">
-                      {j.employmentType}
-                    </span>
+                    {j.employmentType && (
+                      <span className="mt-1 block font-mono text-[10px] uppercase tracking-[0.16em] text-mist">
+                        {j.employmentType}
+                      </span>
+                    )}
                   </span>
                   <ChevronRight
                     className="h-4 w-4 shrink-0 text-brass"
@@ -470,8 +472,8 @@ export default function JobApplyForm() {
 
               <p className="mt-4 text-mist">
                 {handoff.via === "gmail"
-                  ? "Thank you for considering BSM Security Agency. Our recruitment team will review your application once it has been received and contact you if your profile matches our requirements."
-                  : "Thank you for your interest in BSM Security Agency. Our recruitment team will review your application once received."}
+                  ? "Thank you for considering BSM Security & Outsource Service. Our recruitment team will review your application once it has been received and contact you if your profile matches our requirements."
+                  : "Thank you for your interest in BSM Security & Outsource Service. Our recruitment team will review your application once received."}
               </p>
 
               {/* The honest part: what has and has not happened. */}
@@ -543,9 +545,11 @@ export default function JobApplyForm() {
               <p className="mt-1.5 font-display text-xl font-semibold tracking-[-0.01em] text-brass">
                 {job.title}
               </p>
-              <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-mist">
-                {job.employmentType}
-              </p>
+              {job.employmentType && (
+                <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-mist">
+                  {job.employmentType}
+                </p>
+              )}
             </div>
 
             <p className="mt-6 text-sm text-mist">
@@ -815,7 +819,11 @@ export default function JobApplyForm() {
                 title="Application details"
                 note="Taken from the vacancy you chose — nothing to fill in here."
               >
-                <dl className="grid gap-px overflow-hidden rounded-[3px] border border-line bg-line sm:grid-cols-2">
+                <dl
+                  className={`grid gap-px overflow-hidden rounded-[3px] border border-line bg-line ${
+                    job.employmentType ? "sm:grid-cols-2" : ""
+                  }`}
+                >
                   <div className="bg-void p-5">
                     <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-mist">
                       Position applied for
@@ -824,14 +832,16 @@ export default function JobApplyForm() {
                       {job.title}
                     </dd>
                   </div>
-                  <div className="bg-void p-5">
-                    <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-mist">
-                      Employment type
-                    </dt>
-                    <dd className="mt-2 font-display text-lg font-semibold text-bone">
-                      {job.employmentType}
-                    </dd>
-                  </div>
+                  {job.employmentType && (
+                    <div className="bg-void p-5">
+                      <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-mist">
+                        Employment type
+                      </dt>
+                      <dd className="mt-2 font-display text-lg font-semibold text-bone">
+                        {job.employmentType}
+                      </dd>
+                    </div>
+                  )}
                 </dl>
                 <p className="text-sm text-mist">
                   Applying for a different role?{" "}

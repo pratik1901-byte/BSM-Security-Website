@@ -211,7 +211,7 @@ export function ogCard({
         >
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ fontSize: 38, fontWeight: 700, letterSpacing: -1.3 }}>
-              BSM Security Agency
+              BSM Security & Outsource Service
             </div>
             <div
               style={{
@@ -222,7 +222,7 @@ export function ogCard({
                 marginTop: 8,
               }}
             >
-              Est. 2013 · DGR-sponsored · Goa, India
+              Est. 2013 · Security & Outsourcing · Goa, India
             </div>
           </div>
           <div
