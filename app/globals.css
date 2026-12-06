@@ -319,10 +319,6 @@
 .anim-ready .hero-cue {
   opacity: 0;
 }
-.anim-ready .hero-eyebrow {
-  opacity: 0;
-  transform: translate3d(0, 0.75rem, 0);
-}
 .anim-ready .hero-sub,
 .anim-ready .hero-cta {
   opacity: 0;
@@ -402,7 +398,6 @@
   [data-rule],
   .hero-rule,
   .hero-line,
-  .hero-eyebrow,
   .hero-sub,
   .hero-cta,
   .hero-cue,

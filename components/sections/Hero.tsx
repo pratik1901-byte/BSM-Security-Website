@@ -36,7 +36,6 @@ export default function Hero() {
         .set(".hero-chip", { y: 16, scale: 1 })
         .to(".hero-media", { opacity: 1, scale: 1, duration: 2, ease: "power2.out" })
         .to(".hero-vrule", { scaleY: 1, duration: 1.1, ease: "expo.inOut" }, 0.2)
-        .to(".hero-eyebrow", { opacity: 1, y: 0, duration: 0.8 }, 0.35)
         .to(".hero-line", { yPercent: 0, duration: 1.25, stagger: 0.09 }, 0.4)
         .fromTo(
           ".hero-underline",
@@ -148,15 +147,7 @@ export default function Hero() {
       <div className="shell relative flex flex-1 flex-col">
         <div className="grid flex-1 items-center pb-8 pt-[max(46svh,18rem)] lg:grid-cols-12 lg:pb-[clamp(1rem,3svh,3rem)] short-desktop:lg:pb-2 lg:pt-[calc(var(--nav-h)+clamp(1rem,3svh,3.5rem))]">
           <div className="hero-copy lg:col-span-7 lg:col-start-6 xl:col-span-6 xl:col-start-7">
-            <div className="hero-eyebrow inline-flex items-center gap-3 rounded-full border border-white/[0.08] bg-void/40 py-1.5 pl-1.5 pr-4 backdrop-blur-md">
-              <span className="relative grid h-6 w-6 place-items-center rounded-full bg-brass/15">
-                <span className="absolute h-2 w-2 animate-ping rounded-full bg-brass/60" />
-                <span className="relative h-1.5 w-1.5 rounded-full bg-brass" />
-              </span>
-              <span className="eyebrow">Security Agency · Goa, India</span>
-            </div>
-
-            <div className="relative mt-[clamp(1rem,2.6svh,1.75rem)] short-desktop:mt-2 pl-5 md:pl-7">
+            <div className="relative pl-5 md:pl-7">
               <span
                 className="hero-vrule absolute bottom-[0.35em] left-0 top-[0.25em] w-[3px] origin-top rounded-full bg-gradient-to-b from-brass-lit to-brass/30"
                 aria-hidden="true"
@@ -201,8 +192,7 @@ export default function Hero() {
                 paragraph. It carries `hero-sub` so it fades up on the same
                 beat as the paragraph rather than needing a tween of its own.
                 A brass bar and a brass-tinted ground lift it clear of the
-                paragraph below without a second pill competing with the
-                eyebrow above. */}
+                paragraph below. */}
             <p className="hero-sub mt-[clamp(0.85rem,2.2svh,1.35rem)] short-desktop:mt-1.5 flex max-w-xl items-baseline gap-3 rounded-r-md border-l-2 border-brass/70 bg-gradient-to-r from-brass/[0.09] to-transparent py-2 short-desktop:py-1.5 pl-3.5 pr-3 text-[clamp(0.9375rem,min(1.22vw,2.05svh),1.125rem)] leading-[1.5] text-bone">
               <span>
                 Pan-India employment opportunities, with{" "}

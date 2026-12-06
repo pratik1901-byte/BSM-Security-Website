@@ -45,7 +45,7 @@ export default function Navbar() {
    */
   const hereLabel =
     pathname === "/"
-      ? "BSM Security"
+      ? "BSM"
       : (site.nav
           .filter((item) => item.href !== "/" && pathname.startsWith(item.href))
           .sort((a, b) => b.href.length - a.href.length)[0]?.label ?? "BSM Security");
