@@ -288,9 +288,12 @@ export const services: Service[] = [
      * supplied; nothing is added to them.
      */
     points: [
-      "Professional housekeeping staff.",
-      "Cleaning personnel.",
-      "Facility maintenance teams.",
+      "Industrial Cleaning.",
+      "Office and Facility Cleaning.",
+      "Hospital and Healthcare Cleaning.",
+      "Warehouse and Plant Cleaning.",
+      "Commercial and Institutional Spaces.",
+      "Specialised Deep Cleaning.",
     ],
     highlight: true,
   },
