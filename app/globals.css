@@ -332,6 +332,32 @@
   transform: scaleY(0);
 }
 
+/* Phones and tablets: the hero photograph is a band under the navbar rather
+   than the full-height column it is on a desktop, because this frame is
+   twice as wide as it is tall and a tall box crops a wide picture sideways.
+   --hero-shot is the band's height, and the copy below reads the same value
+   for its top padding, so the two stay in step wherever it changes.
+
+   Desktop reads neither: there `lg:` puts the panel back to the full height
+   of the section and the crop is the registry's `focus` as written. */
+.hero-root {
+  --hero-shot: clamp(13rem, 38svh, 22rem);
+  --hero-focus: var(--hero-focus-base);
+}
+@media (width < 40rem) {
+  /* A phone is too narrow to hold the whole line at a tablet's band height:
+     at 38svh it keeps about three fifths of the width and halves the people
+     at either end, which reads as a mistake rather than a crop. The line of
+     people occupies 2% to 89.5% of the frame, so a band of 1/0.9 of half the
+     width is the shape of the line itself and every one of them is in it;
+     what goes is the empty margin. The line sits left of centre, so the crop
+     is held at 8% rather than at the middle. */
+  .hero-root {
+    --hero-shot: min(55.6vw, 40svh);
+    --hero-focus: 8% 50%;
+  }
+}
+
 /* The hero photograph dissolves into the page: towards the copy on wide
    screens, and into the dark at the foot everywhere. */
 .hero-mask {

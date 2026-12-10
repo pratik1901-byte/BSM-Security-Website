@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import { ArrowDown, Phone } from "lucide-react";
 import { gsap, prefersReducedMotion } from "@/lib/gsap";
 import { heroHighlights, site } from "@/lib/site";
@@ -89,13 +89,22 @@ export default function Hero() {
   return (
     <section
       ref={root}
-      className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-void"
+      className="hero-root relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-void"
+      style={{ "--hero-focus-base": shot.focus ?? "50% 25%" } as CSSProperties}
       aria-label="Introduction"
     >
       {/* ---- Backdrop ------------------------------------------------------ */}
-      {/* Starts below the navbar, so the subject's head never sits under it. */}
+      {/* Starts below the navbar, so the subject's head never sits under it.
+
+          Below lg the panel is given a height of its own rather than running
+          to the foot of the section. The frame is twice as wide as it is
+          tall, so a full-height column on a phone scales it to that height
+          and leaves a quarter of its width on screen — one face, hugely
+          enlarged. At --hero-shot the band is about the shape of the frame,
+          so most of the line is in view on a phone and all of it on a
+          tablet. Desktop keeps the full-height column: lg: wins here. */}
       <div
-        className="hero-backdrop absolute inset-x-0 bottom-0 top-[calc(var(--nav-h)-1.5rem)] -z-10 lg:right-auto lg:w-[60%]"
+        className="hero-backdrop absolute inset-x-0 top-[calc(var(--nav-h)-1.5rem)] -z-10 h-[var(--hero-shot)] lg:bottom-0 lg:h-auto lg:right-auto lg:w-[60%]"
         aria-hidden="true"
       >
         <div className="hero-media hero-mask absolute inset-0">
@@ -106,14 +115,14 @@ export default function Hero() {
               fetchPriority="high"
               decoding="async"
               className="h-full w-full object-cover"
-              style={{ objectPosition: shot.focus ?? "50% 25%" }}
+              style={{ objectPosition: "var(--hero-focus)" }}
             />
           )}
         </div>
       </div>
-      {/* Phones and tablets: the copy sits over the lower photograph. */}
+      {/* Phones and tablets: the foot of the band settles into the page. */}
       <div
-        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(4,6,10,0.35)_0%,rgba(4,6,10,0.55)_35%,#04060a_72%)] lg:hidden"
+        className="pointer-events-none absolute inset-x-0 top-[calc(var(--nav-h)-1.5rem)] h-[var(--hero-shot)] -z-10 bg-[linear-gradient(180deg,rgba(4,6,10,0.25)_0%,rgba(4,6,10,0.10)_40%,#04060a_100%)] lg:hidden"
         aria-hidden="true"
       />
       {/* Warm light and grain, so the scene reads as night-time. */}
@@ -145,7 +154,7 @@ export default function Hero() {
 
       {/* ---- Copy ---------------------------------------------------------- */}
       <div className="shell relative flex flex-1 flex-col">
-        <div className="grid flex-1 items-center pb-8 pt-[max(46svh,18rem)] lg:grid-cols-12 lg:pb-[clamp(1rem,3svh,3rem)] short-desktop:lg:pb-2 lg:pt-[calc(var(--nav-h)+clamp(1rem,3svh,3.5rem))]">
+        <div className="grid flex-1 items-center pb-8 pt-[calc(var(--nav-h)+var(--hero-shot)-1rem)] lg:grid-cols-12 lg:pb-[clamp(1rem,3svh,3rem)] short-desktop:lg:pb-2 lg:pt-[calc(var(--nav-h)+clamp(1rem,3svh,3.5rem))]">
           <div className="hero-copy lg:col-span-7 lg:col-start-6 xl:col-span-6 xl:col-start-7">
             <div className="relative pl-5 md:pl-7">
               <span
