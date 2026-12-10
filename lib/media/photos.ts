@@ -31,13 +31,24 @@ export const media = {
    * the dark on its right and bottom edges, so a full photograph or a
    * transparent cut-out of a guard both work. `focus` is the CSS
    * object-position that keeps the subject in view at every screen size.
+   *
+   * This frame is a wide line-up, and the hero panel is taller than it is
+   * wide, so object-cover always scales it to the panel's height and spends
+   * the overflow sideways: the full height of the photograph is in view at
+   * every size and it is the ends of the line that go, the outermost people
+   * first, into the fade and then off the panel. Only the x of `focus`
+   * does anything here — it picks which part of the line is held in the
+   * middle. At 50% that is the manager at the centre of the group, with the
+   * officer and the staff either side of him kept on a wide screen and the
+   * phone closing in on him alone.
    */
   heroBackdrop: {
-    src: "/media/photos/hero-security-officer.webp",
-    alt: "BSM security officer in a black suit and tie wearing sunglasses and an earpiece, with a BSM Security lanyard and identification card",
-    label: "Personnel on post",
-    brief: "Supplied by BSM — officer in uniform, shot in portrait for the hero.",
-    focus: "50% 13%",
+    src: "/media/photos/hero-team-lineup.webp",
+    alt: "The BSM workforce lined up against a dark backdrop: a manager in a black suit with a BSM Security lanyard and identification card at the centre, flanked by security officers in cap and uniform, housekeeping and maintenance staff, and office and reception staff",
+    label: "The BSM team",
+    brief: "Supplied by BSM — the deployed workforce across every service, shot in landscape for the hero.",
+    ratio: "1774 / 887",
+    focus: "50% 50%",
   },
   /* Points at the personnel folder rather than carrying a second copy of
      the same picture: this is the frame the gallery opens its Personnel
