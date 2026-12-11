@@ -24,6 +24,26 @@ const TransitionContext = createContext<TransitionContextValue>({
 const PANELS = 5;
 
 /**
+ * How long the curtain may stay down after a navigation before it is lifted
+ * regardless. The lift is driven by the pathname changing; if a navigation
+ * ever fails to change it, the site would otherwise sit behind the curtain
+ * for good with every click ignored. Long enough for a slow first compile in
+ * development, short enough that nobody gives up first.
+ */
+const LIFT_FAILSAFE_MS = 10000;
+
+/**
+ * "/services/" and "/services" are the same page. The site is built with
+ * trailingSlash, so the pathname always carries the slash while links are
+ * written without it — compared raw, every link to the page you are already
+ * on looked like a different page.
+ */
+function samePathname(a: string, b: string) {
+  const strip = (p: string) => p.replace(/\/+$/, "") || "/";
+  return strip(a) === strip(b);
+}
+
+/**
  * Curtain page transition. Panels sweep up to cover the viewport, the route is
  * pushed behind them, then they lift off the new page. Falls back to an
  * ordinary instant navigation when motion is reduced.
@@ -34,6 +54,7 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
   const overlay = useRef<HTMLDivElement>(null);
   const covered = useRef(false);
   const busy = useRef(false);
+  const failsafe = useRef(0);
   const [mounted, setMounted] = useState(false);
 
   /* Mount gate: the curtain is portalled into document.body, which does not
@@ -46,74 +67,15 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
     [],
   );
 
-  const navigate = useCallback(
-    (href: string) => {
-      if (busy.current) return;
-
-      // Same page: never drop the curtain, just move to the anchor. Without
-      // this a link like /contact#enquiry clicked from /contact would cover
-      // the screen and never uncover, because the pathname never changes.
-      const [rawPath, hash] = href.split("#");
-      const targetPath = rawPath || pathname;
-      if (targetPath === pathname) {
-        if (hash) {
-          scrollToTarget(`#${hash}`, { offset: -headerOffset() });
-          window.history.replaceState(null, "", `#${hash}`);
-        } else {
-          jumpToTop();
-        }
-        return;
-      }
-
-      if (prefersReducedMotion() || !overlay.current) {
-        router.push(href);
-        return;
-      }
-
-      busy.current = true;
-      covered.current = true;
-      const el = overlay.current;
-      gsap.set(el, { pointerEvents: "auto" });
-      gsap
-        .timeline({ onComplete: () => router.push(href) })
-        .set(panels(), { transformOrigin: "bottom center", scaleY: 0 })
-        .to(panels(), {
-          scaleY: 1,
-          duration: 0.62,
-          ease: "power3.inOut",
-          stagger: 0.055,
-        })
-        .to(
-          el.querySelector(".curtain-mark"),
-          { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" },
-          "-=0.28",
-        );
-    },
-    [panels, pathname, router],
-  );
-
-  // Lift the curtain once the new route has rendered.
-  useEffect(() => {
-    if (!covered.current || !overlay.current) return;
+  /** Raise the curtain off whatever page is now showing. */
+  const lift = useCallback(() => {
     const el = overlay.current;
-
-    // Honour a hash in the destination rather than always landing at the top.
-    // This has to go through Lenis: a native scrollIntoView leaves Lenis
-    // holding its old target and it drags the page straight back, which is
-    // how every anchored link used to end up at the first section.
-    const hash = window.location.hash;
-    const anchor = hash ? document.querySelector(hash) : null;
-    let settle = 0;
-    if (anchor) {
-      const land = () => scrollToTarget(hash, { offset: -headerOffset(), immediate: true });
-      land();
-      // Images and webfonts change section heights after the first paint, so
-      // correct the landing once the page has settled.
-      settle = window.setTimeout(land, 320);
-    } else {
-      jumpToTop();
+    window.clearTimeout(failsafe.current);
+    if (!el) {
+      covered.current = false;
+      busy.current = false;
+      return null;
     }
-
     const tl = gsap.timeline({
       onComplete: () => {
         covered.current = false;
@@ -142,11 +104,115 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
         { opacity: 1, y: 0, duration: 0.8, ease: "expo.out", clearProps: "transform,opacity" },
         "-=0.5",
       );
+    return tl;
+  }, [panels]);
+
+  const navigate = useCallback(
+    (href: string) => {
+      if (busy.current) return;
+
+      // Same page: never drop the curtain, just move to the anchor. Without
+      // this a link like /contact#enquiry clicked from /contact would cover
+      // the screen and never uncover, because the pathname never changes.
+      const [beforeHash, hash] = href.split("#");
+      const [rawPath, query] = beforeHash.split("?");
+      const targetPath = rawPath || pathname;
+      const samePage = samePathname(targetPath, pathname);
+      const sameQuery = !query || `?${query}` === window.location.search;
+
+      // Same page, different query — another role on /jobs/apply. The forms
+      // read the query from the address bar as they open, so this needs a
+      // real page load; a client-side push would change the URL, leave the
+      // pathname alone and so never lift the curtain.
+      if (samePage && !sameQuery) {
+        if (prefersReducedMotion() || !overlay.current) {
+          window.location.assign(href);
+          return;
+        }
+        busy.current = true;
+        gsap.set(overlay.current, { pointerEvents: "auto" });
+        gsap
+          .timeline({ onComplete: () => window.location.assign(href) })
+          .set(panels(), { transformOrigin: "bottom center", scaleY: 0 })
+          .to(panels(), { scaleY: 1, duration: 0.62, ease: "power3.inOut", stagger: 0.055 });
+        return;
+      }
+
+      if (samePage) {
+        if (hash) {
+          scrollToTarget(`#${hash}`, { offset: -headerOffset() });
+          window.history.replaceState(null, "", `#${hash}`);
+        } else {
+          jumpToTop();
+        }
+        return;
+      }
+
+      if (prefersReducedMotion() || !overlay.current) {
+        router.push(href);
+        return;
+      }
+
+      busy.current = true;
+      covered.current = true;
+      const el = overlay.current;
+      gsap.set(el, { pointerEvents: "auto" });
+      gsap
+        .timeline({
+          onComplete: () => {
+            router.push(href);
+            window.clearTimeout(failsafe.current);
+            failsafe.current = window.setTimeout(() => {
+              if (covered.current) lift();
+            }, LIFT_FAILSAFE_MS);
+          },
+        })
+        .set(panels(), { transformOrigin: "bottom center", scaleY: 0 })
+        .to(panels(), {
+          scaleY: 1,
+          duration: 0.62,
+          ease: "power3.inOut",
+          stagger: 0.055,
+        })
+        .to(
+          el.querySelector(".curtain-mark"),
+          { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" },
+          "-=0.28",
+        );
+    },
+    [panels, pathname, router, lift],
+  );
+
+  // Lift the curtain once the new route has rendered.
+  useEffect(() => {
+    if (!covered.current || !overlay.current) return;
+
+    // Honour a hash in the destination rather than always landing at the top.
+    // This has to go through Lenis: a native scrollIntoView leaves Lenis
+    // holding its old target and it drags the page straight back, which is
+    // how every anchored link used to end up at the first section.
+    const hash = window.location.hash;
+    // By id, not querySelector: "#01-intro" or "#a.b" is a valid anchor but
+    // not a valid selector, and a throw here would skip the lift below and
+    // leave the curtain down.
+    const anchor = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
+    let settle = 0;
+    if (anchor) {
+      const land = () => scrollToTarget(hash, { offset: -headerOffset(), immediate: true });
+      land();
+      // Images and webfonts change section heights after the first paint, so
+      // correct the landing once the page has settled.
+      settle = window.setTimeout(land, 320);
+    } else {
+      jumpToTop();
+    }
+
+    const tl = lift();
     return () => {
-      tl.kill();
+      tl?.kill();
       if (settle) window.clearTimeout(settle);
     };
-  }, [pathname, panels]);
+  }, [pathname, lift]);
 
   return (
     <TransitionContext.Provider value={{ navigate }}>

@@ -5,9 +5,9 @@
  * truth per image. An entry without a `shot` renders the placeholder frame and
  * states what photograph belongs there.
  *
- * Three groups: the people on post, and the two offices. Every photograph
- * here is BSM's own — its officers at real client sites, and its two real
- * premises. Nothing generic is filed under any of them, because a stock guard
+ * Four groups: the people on post, the two offices, and the launch of this
+ * website. Every photograph here is BSM's own — its officers at real client
+ * sites, its two real premises, and its own ceremony. Nothing generic is filed under any of them, because a stock guard
  * or a stock lobby under these labels would be a claim about BSM that is not
  * true. Each entry's ratio is the file's own shape, so the masonry frames it
  * rather than cropping or letterboxing it.
@@ -15,6 +15,7 @@
 
 import type { GalleryItem } from "./types";
 import { media } from "./photos";
+import { inauguration } from "./inauguration";
 
 export const gallery: GalleryItem[] = [
   /* Cover first — the rail takes a group's cover from its first frame with a
@@ -48,10 +49,26 @@ export const gallery: GalleryItem[] = [
   { shot: media.branchOfficeDesk, group: "Branch Office", figure: "Fig. 22", ratio: "3 / 4" },
   { shot: media.branchOfficeAdmin, group: "Branch Office", figure: "Fig. 23", ratio: "3 / 4" },
   { shot: media.branchOfficeManager, group: "Branch Office", figure: "Fig. 24", ratio: "3 / 4" },
+
+  /* The ceremony in the order it happened — see ./inauguration for how that
+     order was read from the photographs. All 3:2, so the masonry lays them
+     out as a plain grid. The first leads the group: on a two-column grid it
+     spans both columns, which is what makes 39 frames come out even there.
+     The cover is the launch itself, the moment the group is named for. */
+  ...inauguration.map(
+    (shot, i): GalleryItem => ({
+      shot,
+      group: "Website Inauguration",
+      figure: `Fig. ${String(25 + i).padStart(2, "0")}`,
+      ratio: "3 / 2",
+      lead: i === 0 || undefined,
+      cover: shot.src.endsWith("-26-launch-program.webp") || undefined,
+    }),
+  ),
 ];
 
 /** The groups, in display order. Used for the gallery filter rail. */
-export const galleryGroups = ["Personnel", "Head Office", "Branch Office"] as const;
+export const galleryGroups = ["Personnel", "Head Office", "Branch Office", "Website Inauguration"] as const;
 
 /**
  * The anchor a group is reached by. A group name now has a space in it, and

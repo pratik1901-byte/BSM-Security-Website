@@ -27,6 +27,15 @@ import { gsap, ScrollTrigger, SplitText, prefersReducedMotion } from "@/lib/gsap
  * Reveal points sit near the bottom of the screen (94–97%): sections are
  * sized to fit one screen, so anything visible must be allowed to appear.
  *
+ * Reveals play once and never reverse through toggleActions, not `once`.
+ * `once` makes a trigger kill itself when it fires, and a trigger created on
+ * a page that is already scrolled — /gallery#head-office, followed from a
+ * menu — fires inside ScrollTrigger's own refresh of the triggers before it.
+ * GSAP 3.15 walks that list by index while it shrinks, reads past its end
+ * and throws (`reading 'end'`), and the throw abandons this whole effect: no
+ * grid below that point is ever revealed and the page sits there blank.
+ * "play none none none" plays the same way and leaves the list intact.
+ *
  * Everything is created inside a gsap.context scoped to the document and
  * reverted when the page unmounts, so no ScrollTrigger outlives its DOM.
  *
@@ -63,7 +72,7 @@ export default function RevealEngine() {
                 duration: 1.2,
                 ease: "expo.out",
                 stagger: 0.09,
-                scrollTrigger: { trigger: el, start: "top 95%", once: true },
+                scrollTrigger: { trigger: el, start: "top 95%", toggleActions: "play none none none" },
               });
             },
           });
@@ -100,7 +109,7 @@ export default function RevealEngine() {
             delay,
             ease: mode === "pop" ? "back.out(1.6)" : "expo.out",
             onComplete: () => gsap.set(el, { willChange: "auto" }),
-            scrollTrigger: { trigger: el, start: "top 97%", once: true },
+            scrollTrigger: { trigger: el, start: "top 97%", toggleActions: "play none none none" },
           };
           if (mode === "blur") to.filter = "blur(0px)";
           gsap.to(el, to);
@@ -110,7 +119,7 @@ export default function RevealEngine() {
         gsap.utils.toArray<HTMLElement>("[data-clip]").forEach((el) => {
           const img = el.querySelector<HTMLElement>("[data-clip-img]");
           const tl = gsap.timeline({
-            scrollTrigger: { trigger: el, start: "top 97%", once: true },
+            scrollTrigger: { trigger: el, start: "top 97%", toggleActions: "play none none none" },
           });
           tl.to(el, { opacity: 1, duration: 1.2, ease: "power2.out" });
           if (img) tl.fromTo(img, { scale: 1.12 }, { scale: 1, duration: 1.8, ease: "expo.out" }, 0);
@@ -129,8 +138,14 @@ export default function RevealEngine() {
               scale: 1,
               duration: 1.1,
               ease: "expo.out",
-              stagger: { each: 0.08, from: "start" },
-              scrollTrigger: { trigger: group, start: "top 94%", once: true },
+              /* 0.08s apart, but never more than 0.6s from first to last.
+                 A fixed gap is fine for a row of four; across the 39 frames
+                 of the inauguration gallery it put the last photograph
+                 three seconds behind the first, so someone who jumped to
+                 the section and flicked down met empty frames. Groups of
+                 eight or fewer keep the 0.08s rhythm exactly. */
+              stagger: { each: Math.min(0.08, 0.6 / Math.max(1, items.length - 1)), from: "start" },
+              scrollTrigger: { trigger: group, start: "top 94%", toggleActions: "play none none none" },
             },
           );
         });
@@ -144,7 +159,7 @@ export default function RevealEngine() {
               scaleX: 1,
               duration: 1.5,
               ease: "expo.inOut",
-              scrollTrigger: { trigger: el, start: "top 95%", once: true },
+              scrollTrigger: { trigger: el, start: "top 95%", toggleActions: "play none none none" },
             },
           );
         });

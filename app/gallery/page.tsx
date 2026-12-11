@@ -43,7 +43,7 @@ export default function GalleryPage() {
         }
         lead="Personnel on post, briefings and patrol rounds, and the sites we cover across Goa — filed by what each photograph shows. Select any photograph to see it full screen."
       >
-        {/* One cover card per group — three columns for three groups, so the
+        {/* One cover card per group — one column per group from lg up, so the
             row ends where the page does instead of leaving a gap on the
             right. Two across from a tablet up, the last card spanning both.
 
@@ -52,7 +52,9 @@ export default function GalleryPage() {
             which read as a mistake rather than a layout: three covers of
             one shape, stacked, is the same idea the desktop row states. */}
         <div
-          className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:mt-[clamp(1.5rem,4.5svh,3.25rem)] lg:grid-cols-3"
+          className={`mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:mt-[clamp(1.5rem,4.5svh,3.25rem)] ${
+            galleryGroups.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"
+          }`}
           data-stagger
         >
           {galleryGroups.map((group, i) => {

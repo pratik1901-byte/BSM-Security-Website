@@ -10,6 +10,7 @@
  *   types.ts         the shapes — Shot, GalleryItem
  *   photos.ts        every photograph, plus the BSM logo
  *   gallery.ts       which photographs appear on the gallery page
+ *   inauguration.ts  the website inauguration ceremony, in the order it ran
  *   client-logos.ts  one line per client, keyed by slug
  *   services.ts      one photograph per service category, keyed by slug
  *

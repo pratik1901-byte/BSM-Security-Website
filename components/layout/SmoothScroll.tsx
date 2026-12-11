@@ -37,8 +37,18 @@ export function scrollToTarget(
   target: number | string,
   { offset = 0, immediate = false }: { offset?: number; immediate?: boolean } = {},
 ) {
+  if (scrollLocks.size) {
+    pendingScroll = () => scrollToTarget(target, { offset, immediate });
+    return;
+  }
   if (lenisInstance) {
     const lenis = lenisInstance;
+    // Lenis caches how far the page can scroll, and after a route change it
+    // still holds the previous page's figure until its own observer catches
+    // up. A landing on /services from the shorter /contact was clamped to
+    // the contact page's height and stopped thousands of pixels short of the
+    // anchor. Measure the page as it is now before moving.
+    lenis.resize();
     lenis.scrollTo(target, {
       duration: 1.2,
       offset,
@@ -65,20 +75,53 @@ export function scrollToTarget(
   });
 }
 
-/** Freezes scrolling while an overlay (the mobile menu) owns the screen. */
-export function setScrollLocked(locked: boolean) {
+/**
+ * Who is holding the page still. The page scrolls again only when nobody is.
+ *
+ * This was a single on/off switch, so whichever overlay let go last decided
+ * for all of them: the entrance screen finishing a moment after the enquiry
+ * drawer opened switched scrolling back on behind the open drawer, and the
+ * navbar re-asserting "menu closed" did the same to the photo viewer. Each
+ * caller now names itself and only ever releases its own hold.
+ */
+const scrollLocks = new Set<string>();
+
+/**
+ * A scroll asked for while the page is held still. Lenis ignores scrollTo
+ * while it is stopped, and the requests that arrive then are real: a section
+ * link tapped in the open mobile menu asks for its anchor a moment before the
+ * menu closes and lets go, and an anchor in the address bar is landed while
+ * the entrance screen still holds the page. Each was silently dropped — the
+ * address changed and the page stayed where it was. The latest request is
+ * kept and carried out as soon as the last hold is released.
+ */
+let pendingScroll: (() => void) | null = null;
+
+/** Freezes scrolling while an overlay owns the screen. */
+export function setScrollLocked(locked: boolean, owner: string) {
   if (typeof document === "undefined") return;
-  if (locked) {
+  if (locked) scrollLocks.add(owner);
+  else scrollLocks.delete(owner);
+  if (scrollLocks.size) {
     lenisInstance?.stop();
     document.body.style.overflow = "hidden";
   } else {
     lenisInstance?.start();
     document.body.style.overflow = "";
+    const run = pendingScroll;
+    pendingScroll = null;
+    // Next frame, so whatever was holding the page (the menu sheet) has
+    // left the layout before the target is measured.
+    if (run) requestAnimationFrame(run);
   }
 }
 
 /** Hard reset to the top, used between page transitions. */
 export function jumpToTop() {
+  if (scrollLocks.size) {
+    pendingScroll = jumpToTop;
+    return;
+  }
   lenisInstance?.scrollTo(0, { immediate: true });
   if (typeof window !== "undefined") window.scrollTo(0, 0);
 }
@@ -138,7 +181,13 @@ export default function SmoothScroll() {
       const el = document.getElementById(id);
       ScrollTrigger.refresh();
       if (!el) return;
-      scrollToTarget(el.getBoundingClientRect().top + window.scrollY, { immediate: true });
+      // The same offset every other anchor landing uses, so this one and the
+      // page transition's agree on the spot instead of one moving the
+      // section up under the navbar a second after the other placed it.
+      scrollToTarget(el.getBoundingClientRect().top + window.scrollY, {
+        offset: -headerOffset(),
+        immediate: true,
+      });
       done = true;
     };
 
@@ -192,6 +241,9 @@ export default function SmoothScroll() {
       touchMultiplier: 1.6,
     });
     lenisInstance = lenis;
+    // A hold taken before Lenis existed — the entrance screen locks from the
+    // first frame — still has to stop it.
+    if (scrollLocks.size) lenis.stop();
 
     const onScroll = () => ScrollTrigger.update();
     lenis.on("scroll", onScroll);

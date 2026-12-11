@@ -280,7 +280,7 @@ export default function Navbar() {
   const [expanded, setExpanded] = useState<MenuKey | null>(null);
 
   useEffect(() => {
-    setScrollLocked(mobileOpen);
+    setScrollLocked(mobileOpen, "mobile-menu");
     if (!mobileOpen) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {

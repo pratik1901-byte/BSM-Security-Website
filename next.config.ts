@@ -35,7 +35,7 @@ const nextConfig: NextConfig = {
    * with its headings and cards blank. Naming the machine's LAN address
    * here lets a phone or tablet load the dev build properly.
    */
-  allowedDevOrigins: ["192.168.1.38"],
+  allowedDevOrigins: ["192.168.1.38", "192.168.1.36"],
 
   images: {
     /**

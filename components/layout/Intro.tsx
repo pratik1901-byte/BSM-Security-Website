@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { gsap, prefersReducedMotion } from "@/lib/gsap";
 import { Logo } from "@/components/ui/Logo";
+import { setScrollLocked } from "./SmoothScroll";
 
 /**
  * The entrance, shown once per browsing session.
@@ -35,9 +36,12 @@ export default function Intro() {
     const el = root.current;
     if (!el) return;
 
-    document.body.style.overflow = "hidden";
+    // Through the shared lock, not body.style directly: clearing the style
+    // when the entrance finished also released a drawer or menu that had
+    // been opened during the last moments of it.
+    setScrollLocked(true, "intro");
     const finish = () => {
-      document.body.style.overflow = "";
+      setScrollLocked(false, "intro");
       /* Dropping the mark is what hides the screen: the CSS rests it at
          display:none and only shows it while the mark is set. */
       html.removeAttribute("data-intro");
@@ -65,7 +69,7 @@ export default function Intro() {
        thrown error inside GSAP — the page must not be left locked. */
     return () => {
       ctx.revert();
-      document.body.style.overflow = "";
+      setScrollLocked(false, "intro");
     };
   }, []);
 

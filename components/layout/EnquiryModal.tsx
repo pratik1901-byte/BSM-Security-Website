@@ -53,7 +53,7 @@ function EnquiryPanel({ onClose }: { onClose: () => void }) {
   /* Scroll lock, escape to close, focus handed to the field and handed back. */
   useEffect(() => {
     returnFocus.current = document.activeElement as HTMLElement | null;
-    setScrollLocked(true);
+    setScrollLocked(true, "enquiry");
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
@@ -68,7 +68,7 @@ function EnquiryPanel({ onClose }: { onClose: () => void }) {
     return () => {
       document.removeEventListener("keydown", onKey);
       window.clearTimeout(focusTimer);
-      setScrollLocked(false);
+      setScrollLocked(false, "enquiry");
       returnFocus.current?.focus?.({ preventScroll: true });
     };
   }, [onClose]);
@@ -143,8 +143,28 @@ function EnquiryPanel({ onClose }: { onClose: () => void }) {
       >
         <span className="grain-layer" aria-hidden="true" />
 
+        {/* The close button stays pinned to the top of the panel while the
+            form scrolls under it. On a phone the panel is the full width of
+            the screen, so the scrim behind it is never reachable, and on a
+            short one (iPhone SE, small Androids) the form is taller than the
+            screen: scrolled down to the send buttons, a close button that
+            scrolled with the heading left no way out but to scroll all the
+            way back up. A zero-height sticky strip keeps it in the corner
+            without taking any room from the layout. */}
+        <div className="sticky top-0 z-20 flex h-0 justify-end">
+          <button
+            type="button"
+            onClick={onClose}
+            className="mr-5 mt-5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line bg-ink/90 text-mist backdrop-blur-sm transition-[color,border-color,rotate] duration-500 hover:rotate-90 hover:border-brass hover:text-brass sm:mr-9 sm:mt-9"
+          >
+            <span className="sr-only">Close</span>
+            <X className="h-4 w-4" strokeWidth={1.5} />
+          </button>
+        </div>
+
         <div className="relative p-6 sm:p-10">
-          <div className="flex items-start justify-between gap-6">
+          {/* Room on the right for the pinned close button above. */}
+          <div className="pr-12">
             <div className="enquiry-row">
               <div className="flex items-center gap-4">
                 <span className="h-1.5 w-1.5 rounded-full bg-brass" />
@@ -157,14 +177,6 @@ function EnquiryPanel({ onClose }: { onClose: () => void }) {
                 Leave a number. We will call back.
               </h2>
             </div>
-            <button
-              type="button"
-              onClick={onClose}
-              className="-mr-1 -mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line text-mist transition-[color,border-color,rotate] duration-500 hover:rotate-90 hover:border-brass hover:text-brass"
-            >
-              <span className="sr-only">Close</span>
-              <X className="h-4 w-4" strokeWidth={1.5} />
-            </button>
           </div>
 
           <div className="mt-8">

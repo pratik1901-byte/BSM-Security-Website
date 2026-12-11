@@ -537,7 +537,7 @@ function GalleryMenu({ onNavigate }: MenuProps) {
     >
       {/* One column per group, so the row ends where the panel does
           instead of leaving a quarter of it empty. */}
-      <div className="grid grid-cols-3 gap-2">
+      <div className={`grid gap-2 ${galleryGroups.length === 4 ? "grid-cols-4" : "grid-cols-3"}`}>
         {galleryGroups.map((group) => {
           const items = gallery.filter((g) => g.group === group);
           /* Honours the same `cover` flag the gallery rail uses, so the
@@ -559,9 +559,11 @@ function GalleryMenu({ onNavigate }: MenuProps) {
                 <Images className="absolute left-1/2 top-1/2 h-6 w-6 -translate-x-1/2 -translate-y-1/2 text-brass/50" />
               )}
               <span className="absolute inset-0 bg-gradient-to-t from-void/95 via-void/20 to-transparent" />
-              <span className="absolute inset-x-0 bottom-0 flex items-end justify-between p-3">
-                <span className="font-display text-[15px] font-semibold text-bone">{group}</span>
-                <span className="font-mono text-[10px] tracking-[0.18em] text-brass">
+              {/* A gap, so a long name ("Website Inauguration", four cards
+                  across at 1280px) never runs into its count. */}
+              <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-3">
+                <span className="font-display text-[15px] font-semibold leading-tight text-bone">{group}</span>
+                <span className="shrink-0 font-mono text-[10px] tracking-[0.18em] text-brass">
                   {String(items.length).padStart(2, "0")}
                 </span>
               </span>

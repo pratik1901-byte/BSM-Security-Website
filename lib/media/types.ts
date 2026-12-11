@@ -44,4 +44,14 @@ export type GalleryItem = {
    * while the grid may well want to open with a portrait one.
    */
   cover?: boolean;
+  /**
+   * Span both columns wherever the group's grid has exactly two — which,
+   * for the groups that use it, means a tablet in portrait.
+   *
+   * A group whose count is odd leaves one frame alone on the last row of a
+   * two-column grid. Leading with one full-width frame takes up that odd one
+   * at the top instead, where it reads as an opening picture rather than a
+   * gap. Only the first frame of a group should carry it.
+   */
+  lead?: boolean;
 };

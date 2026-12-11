@@ -13,6 +13,7 @@ const GROUP_TITLES: Record<(typeof galleryGroups)[number], string> = {
   Personnel: "The people on post.",
   "Head Office": "Aquem, Margao.",
   "Branch Office": "Chimbel, Panjim.",
+  "Website Inauguration": "10 December 2026.",
 };
 
 /**
@@ -41,6 +42,16 @@ function columnsFor(count: number) {
      pixels short — the staircase of empty space at the foot of the section.
      Four columns take one portrait each and share the landscapes out. */
   if (count === 7) return "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4";
+  /* A count that divides into threes stays at three columns on the widest
+     screens too: four would leave the last row short — 39 frames is nine
+     rows of four and three over. Three columns make thirteen full rows.
+
+     It also takes three columns on any landscape screen from `sm` up, not
+     just from `lg`: a phone held sideways is 640–930px wide but under 430px
+     tall, and at two columns the group's full-width lead frame came out
+     taller than the screen. Three columns need no lead to come out even.
+     A tablet in portrait keeps two, with the lead. */
+  if (count % 3 === 0) return "grid-cols-1 sm:grid-cols-2 sm:landscape:grid-cols-3 lg:grid-cols-3";
   return "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4";
 }
 
@@ -160,7 +171,16 @@ export default function GalleryGroups() {
                 down the right-hand side. See useMasonry for the row maths. */}
             <GalleryGrid count={items.length}>
               {items.map((item, i) => (
-                <div key={`${group}-${i}`} className="self-start pb-5">
+                /* A lead frame spans the two-column grid (a tablet in
+                   portrait) and drops back to one column of three wherever
+                   the grid has three — landscape from sm, everything from
+                   lg. See `lead` in lib/media/types. */
+                <div
+                  key={`${group}-${i}`}
+                  className={`self-start pb-5 ${
+                    item.lead ? "sm:col-span-2 sm:landscape:col-span-1 lg:col-span-1" : ""
+                  }`}
+                >
                   <GalleryTile item={item} onOpen={() => setOpen(viewable.indexOf(item))} />
                 </div>
               ))}
@@ -265,13 +285,13 @@ function Lightbox({
   /* Open: lock scroll, focus the close button, and hand focus back after. */
   useEffect(() => {
     returnFocus.current = document.activeElement as HTMLElement | null;
-    setScrollLocked(true);
+    setScrollLocked(true, "lightbox");
     closeBtn.current?.focus({ preventScroll: true });
     if (root.current && !prefersReducedMotion()) {
       gsap.fromTo(root.current, { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" });
     }
     return () => {
-      setScrollLocked(false);
+      setScrollLocked(false, "lightbox");
       returnFocus.current?.focus?.({ preventScroll: true });
     };
   }, []);
