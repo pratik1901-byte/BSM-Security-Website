@@ -9,7 +9,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/jobs",
   title: "Current Job Openings — Security, Housekeeping, Office, Driver and Accounts",
   description:
-    "Twelve current vacancies at BSM Security & Outsource Service, Goa: security guard, supervisor, lady guard, bouncer, driver, housekeeping, office, accounts, production, receptionist, clerk and data entry.",
+    "Twelve current vacancies at BSM Security and Outsource Services, Goa: security guard, supervisor, lady guard, bouncer, driver, housekeeping, office, accounts, production, receptionist, clerk and data entry.",
   keywords: [
     "security guard jobs Goa",
     "security supervisor jobs Goa",
@@ -77,7 +77,7 @@ export default function JobsPage() {
               Current Job Openings
             </h1>
             <p className="mt-4 max-w-xl text-lead text-mist">
-              Find your next opportunity with BSM Security & Outsource Service.
+              Find your next opportunity with BSM Security and Outsource Services.
             </p>
 
             <p className="mt-8 flex items-baseline gap-3 font-mono text-[11px] uppercase tracking-[0.2em] text-brass">

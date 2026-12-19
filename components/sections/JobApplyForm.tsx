@@ -75,7 +75,7 @@ function detectChannel(): Channel {
  */
 function applicationText(job: Job, a: Applicant, when: string) {
   return [
-    "JOB APPLICATION – BSM SECURITY & OUTSOURCE SERVICE",
+    "JOB APPLICATION – BSM SECURITY AND OUTSOURCE SERVICES",
     "",
     `Position Applied For: ${job.title}`,
     ...(job.employmentType ? [`Employment Type: ${job.employmentType}`] : []),
@@ -472,8 +472,8 @@ export default function JobApplyForm() {
 
               <p className="mt-4 text-mist">
                 {handoff.via === "gmail"
-                  ? "Thank you for considering BSM Security & Outsource Service. Our recruitment team will review your application once it has been received and contact you if your profile matches our requirements."
-                  : "Thank you for your interest in BSM Security & Outsource Service. Our recruitment team will review your application once received."}
+                  ? "Thank you for considering BSM Security and Outsource Services. Our recruitment team will review your application once it has been received and contact you if your profile matches our requirements."
+                  : "Thank you for your interest in BSM Security and Outsource Services. Our recruitment team will review your application once received."}
               </p>
 
               {/* The honest part: what has and has not happened. */}

@@ -7,6 +7,15 @@
    on exactly those screens and leaves every other size untouched. */
 @custom-variant short-desktop (@media (min-width: 1024px) and (max-height: 820px));
 
+/* Side by side only when the screen is both wide enough and actually wider
+   than it is tall. Width alone put an iPad Pro held upright — 1024 across,
+   1366 down — into two columns, which left a half-width photograph with a
+   drift of empty space beside it and squeezed four designations into the
+   other half. Upright screens stack, however wide they are. `split` is the
+   even 50/50; `split-wide` is the 58/42 there is room for on a desktop. */
+@custom-variant split (@media (min-width: 64rem) and (min-aspect-ratio: 1/1));
+@custom-variant split-wide (@media (min-width: 80rem) and (min-aspect-ratio: 1/1));
+
 /* A tablet held landscape — an iPad, in practice. Wide enough for the
    desktop breakpoints to fire, but squarer than any desktop screen, and
    taller with it, which matters because `text-display` sizes partly off the

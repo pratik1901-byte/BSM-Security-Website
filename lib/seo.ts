@@ -11,16 +11,38 @@ import type { Metadata } from "next";
 import { site } from "./site";
 
 export const brand = {
-  name: "BSM Security & Outsource Service",
-  short: "BSM Security",
-  /** Shown after every page title: "Services | BSM Security & Outsource Service, Goa". */
-  suffix: "BSM Security & Outsource Service, Goa",
+  /**
+   * The public-facing name, used for the site name, every share card and
+   * every piece of structured data.
+   *
+   * It is not the registered legal name — that is site.legalName, and it
+   * stays as registered. This is what the business is called.
+   */
+  name: "BSM Security and Outsource Services",
+  /**
+   * The one-word short form. It is what the WebSite structured data offers
+   * Google as the alternate site name and what the installed web app is
+   * labelled with, so it has to be short enough for an icon caption.
+   */
+  short: "BSM",
+  /** Shown after every page title: "Services | BSM Security and Outsource Services, Goa". */
+  suffix: "BSM Security and Outsource Services, Goa",
+  /**
+   * Names the business has been known by, newest first. They are not shown
+   * anywhere: they are given to a search engine as alternate names so the
+   * records it already holds under them are tied to this one entity rather
+   * than read as three different companies.
+   */
+  formerNames: ["BSM Security & Outsource Service", "BSM Security Agency"],
 };
 
 /** Search terms the whole site is relevant to. */
 export const baseKeywords = [
-  "BSM Security & Outsource Service",
+  "BSM Security and Outsource Services",
   "BSM security",
+  /* The ampersand-and-singular form the site itself used until this
+     rename, and which search engines have indexed. */
+  "BSM Security & Outsource Service",
   /* The name the business traded under until the expansion. People who
      already know BSM still search for it, and it is the name on the
      records a search engine has indexed for years. */
@@ -101,7 +123,7 @@ export function pageMetadata({
 }): Metadata {
   const fullTitle = absoluteTitle ? title : `${title} | ${brand.suffix}`;
   const url = `${site.url}${path === "/" ? "" : path}`;
-  const card = shareImage(path, `${fullTitle} — BSM Security & Outsource Service, Goa`);
+  const card = shareImage(path, `${fullTitle} — BSM Security and Outsource Services, Goa`);
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,

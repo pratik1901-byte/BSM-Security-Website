@@ -21,5 +21,6 @@
 export type { Shot, GalleryItem } from "./types";
 export { media, logo, type MediaKey } from "./photos";
 export { gallery, galleryGroups, groupId } from "./gallery";
+export { inauguration } from "./inauguration";
 export { clientLogos } from "./client-logos";
 export { serviceShots } from "./services";

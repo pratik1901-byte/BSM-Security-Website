@@ -74,7 +74,7 @@ export const localBusinessSchema = {
   name: brand.name,
   /* The name the business traded under before the expansion, so a search
      engine can tie the records it already holds to this one. */
-  alternateName: ["BSM", brand.short, "BSM Security Agency"],
+  alternateName: [brand.short, ...brand.formerNames],
   legalName: site.legalName,
   description: site.description,
   slogan: site.tagline,
@@ -120,7 +120,9 @@ export const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   "@id": abs("/#website"),
-  url: site.url,
+  /* With the trailing slash: it is the address the home page is served at
+     under trailingSlash, and the canonical link says the same. */
+  url: `${site.url}/`,
   name: brand.name,
   alternateName: brand.short,
   description: site.description,

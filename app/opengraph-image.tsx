@@ -1,7 +1,7 @@
 import { ogCard, OG_CONTENT_TYPE, OG_SIZE } from "@/lib/og";
 
 export const alt =
-  "BSM Security & Outsource Service, Goa — Protecting industries. Securing Businesses. Building Trust.";
+  "BSM Security and Outsource Services, Goa — Protecting industries. Securing Businesses. Building Trust.";
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 

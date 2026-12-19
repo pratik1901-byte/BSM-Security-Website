@@ -387,7 +387,7 @@ export default function ContextMenu() {
                 </span>
               )}
               <span className="mt-1 font-mono text-[9.5px] uppercase tracking-[0.2em] text-dim">
-                BSM Security & Outsource Service · Goa
+                BSM Security and Outsource Services · Goa
               </span>
             </figcaption>
           </figure>,

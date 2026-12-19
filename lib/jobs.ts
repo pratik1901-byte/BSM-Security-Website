@@ -32,7 +32,7 @@ export const jobs: Job[] = [
     title: "Security Guard",
     employmentType: "Full-time / Part-time",
     description:
-      "Responsible and disciplined individuals are invited to join BSM Security & Outsource Service as Security Guards. The role involves protecting assigned premises, monitoring access, conducting security patrols, and ensuring the safety of people and property.",
+      "Responsible and disciplined individuals are invited to join BSM Security and Outsource Services as Security Guards. The role involves protecting assigned premises, monitoring access, conducting security patrols, and ensuring the safety of people and property.",
   },
   {
     slug: "security-officer-supervisor",
@@ -67,7 +67,7 @@ export const jobs: Job[] = [
     index: "05",
     title: "Driver",
     description:
-      "Drivers are invited to join BSM Security & Outsource Service for deployment to corporate offices, industries and other establishments. The role involves safe driving, day-to-day upkeep of the assigned vehicle and keeping to duty schedules.",
+      "Drivers are invited to join BSM Security and Outsource Services for deployment to corporate offices, industries and other establishments. The role involves safe driving, day-to-day upkeep of the assigned vehicle and keeping to duty schedules.",
   },
   {
     slug: "housekeeping-staff",
@@ -81,7 +81,7 @@ export const jobs: Job[] = [
     index: "07",
     title: "Office Staff",
     description:
-      "Office staff are invited to join BSM Security & Outsource Service for deployment at client offices. The role involves supporting day-to-day office functions, handling documentation and assisting with routine administrative work.",
+      "Office staff are invited to join BSM Security and Outsource Services for deployment at client offices. The role involves supporting day-to-day office functions, handling documentation and assisting with routine administrative work.",
   },
   {
     slug: "accounts-staff",
@@ -102,7 +102,7 @@ export const jobs: Job[] = [
     index: "10",
     title: "Receptionist",
     description:
-      "We invite receptionists to join BSM Security & Outsource Service for deployment at client front offices. The role involves attending to visitors, handling calls and enquiries, and maintaining visitor records.",
+      "We invite receptionists to join BSM Security and Outsource Services for deployment at client front offices. The role involves attending to visitors, handling calls and enquiries, and maintaining visitor records.",
   },
   {
     slug: "clerk",

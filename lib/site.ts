@@ -34,7 +34,7 @@ export const site = {
    * it is not.
    */
   description:
-    "BSM Security & Outsource Service provides professional security services, manpower outsourcing, housekeeping, office staffing, driver services and facility management solutions across Goa.",
+    "BSM Security and Outsource Services provides professional security services, manpower outsourcing, housekeeping, office staffing, driver services and facility management solutions across Goa.",
   /**
    * The address the site is served from, and what every absolute URL is
    * built on: the canonical link, the sitemap, the structured data and the
@@ -300,7 +300,7 @@ export const services: Service[] = [
 
   /*
    * The outsourcing categories, added with the expansion from a security
-   * agency to BSM Security & Outsource Service. Marked as highlights, like
+   * agency to BSM Security and Outsource Services. Marked as highlights, like
    * housekeeping: offered alongside the core security work rather than as
    * part of it. The sub-services are BSM's own wording from the pamphlet.
    */

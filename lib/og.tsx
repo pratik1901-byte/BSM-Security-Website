@@ -211,7 +211,7 @@ export function ogCard({
         >
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ fontSize: 38, fontWeight: 700, letterSpacing: -1.3 }}>
-              BSM Security & Outsource Service
+              BSM Security and Outsource Services
             </div>
             <div
               style={{

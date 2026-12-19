@@ -35,7 +35,7 @@ const labelCls = "block font-mono text-[10px] uppercase tracking-[0.2em] text-di
 function enquiryEmail(phone: string, message: string, service: string, office: string) {
   const subject = `${service} — ${phone}`;
   const body = [
-    "Dear BSM Security & Outsource Service,",
+    "Dear BSM Security and Outsource Services,",
     "",
     service === GENERAL
       ? "I would like to make a general enquiry about your services."

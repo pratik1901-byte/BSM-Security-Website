@@ -390,7 +390,7 @@ function AboutMenu({ onNavigate }: MenuProps) {
           <div>
             <p className="eyebrow">About Us</p>
             <p className="mt-2 font-display text-lg font-semibold tracking-[-0.02em] text-bone">
-              BSM Security & Outsource Service
+              BSM Security and Outsource Services
             </p>
           </div>
           <TransitionLink
